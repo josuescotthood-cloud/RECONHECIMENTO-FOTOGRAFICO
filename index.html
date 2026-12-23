@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Rec. Fotográfico">
-  <link rel="manifest" href="manifest.json?v=55">
-  <link rel="apple-touch-icon" href="icon-192.png?v=55">
+  <link rel="manifest" href="manifest.json?v=57">
+  <link rel="apple-touch-icon" href="icon-192.png?v=57">
   <style>
     :root {
       --cor-primaria: #111827;
@@ -55,20 +55,16 @@
       flex-direction: column;
     }
 
-    /* Barra Superior Fixa (Cabeçalho + Abas) */
-    .aop-top-sticky {
+    .aop-sticky-top {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: var(--cor-fundo);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      background-color: var(--cor-fundo);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      margin-bottom: 16px;
     }
 
-    body.dark-mode .aop-top-sticky {
-      background: #0f172a;
-    }
-
-    /* Cabeçalho Universal - Fundo Preto e Borda Dourada */
+    /* Cabeçalho Institucional - Fundo Preto e Borda Dourada */
     .aop-header {
       background-color: #000000;
       color: #ffffff;
@@ -76,8 +72,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 20px;
-      gap: 14px;
+      padding: 8px 24px;
+      gap: 16px;
     }
 
     .aop-header-brand {
@@ -175,7 +171,7 @@
       font-weight: 900;
       letter-spacing: 0.8px;
       line-height: 1.2;
-      color: #ffffff !important;
+      color: #ffffff;
       text-align: center;
       margin-top: 2px;
     }
@@ -204,7 +200,7 @@
     .aop-subtitle-app {
       font-size: clamp(0.78rem, 1.05vw, 0.92rem);
       font-weight: 800;
-      color: #eab308;
+      color: #ffffff;
       letter-spacing: 0.6px;
       line-height: 1.22;
       text-transform: uppercase;
@@ -261,7 +257,7 @@
     .aop-container {
       max-width: 1080px;
       width: 100%;
-      margin: 12px auto 0 auto;
+      margin: 0 auto;
       padding: 0 16px;
       flex: 1;
       min-width: 0;
@@ -821,21 +817,32 @@
     }
 
     .doc-top-meta-box {
-      border: 0.8pt solid #000000;
-      padding: 6px 10px;
-      margin: 8px auto 12px auto;
-      font-size: 10pt;
-      line-height: 1.4;
-      background: #f8fafc;
+      border: 0.75pt solid #1e293b;
+      padding: 7px 12px;
+      margin: 6px 0 12px 0;
+      font-size: 10.5pt;
+      line-height: 1.42;
       display: flex;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
+      background: #f8fafc;
     }
 
     .doc-resp {
-      color: #0f3a6e;
+      color: #0f2942;
       font-weight: 600;
+      background-color: #eef4fb;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    .doc-page-box {
+      border: 0.75pt solid #1e293b;
+      padding: 14px 18px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      background: #ffffff;
     }
 
     .team-saved-list {
@@ -878,30 +885,31 @@
       font-family: "Arial Black", "Arial", sans-serif;
       text-align: center;
       font-weight: 900;
-      font-size: 11.5pt;
+      font-size: 12pt;
       text-transform: uppercase;
-      margin: 12px 0 14px 0;
-      letter-spacing: 0.5px;
-      line-height: 1.3;
+      margin: 16px 0 18px 0;
+      letter-spacing: 0.6px;
+      line-height: 1.35;
     }
 
     .doc-paragraph {
       text-align: justify;
       margin-bottom: 8px;
+      line-height: 1.44;
     }
 
     .doc-bullets {
       list-style: none;
-      margin: 5px 0 10px 16px;
+      margin: 6px 0 12px 16px;
     }
 
     .doc-bullets li {
       text-align: justify;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .doc-fontes-list {
-      margin: 6px 0 10px 0;
+      margin: 8px 0 12px 0;
     }
 
     .doc-fontes-list p {
@@ -918,7 +926,7 @@
     .doc-sig-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px 24px;
+      gap: 24px;
       margin-bottom: 14px;
       text-align: center;
       page-break-inside: avoid;
@@ -926,15 +934,7 @@
     }
 
     .doc-sig-block {
-      margin-bottom: 6px;
-      text-align: center;
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-
-    .doc-sig-block-center {
-      max-width: 50%;
-      margin: 0 auto 14px auto;
+      margin-bottom: 10px;
       text-align: center;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -943,63 +943,64 @@
     .doc-sig-line {
       display: inline-block;
       min-width: 210px;
-      max-width: 96%;
+      max-width: 92%;
       border-top: 1px solid #000000;
-      padding-top: 3px;
-      margin-top: 24px;
-      text-align: center;
+      padding-top: 4px;
+      margin: 28px auto 0 auto;
     }
 
-    .doc-auto-box {
-      border: 0.75pt solid #000000;
-      padding: 16px 20px;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
+    .doc-referencias-final {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 0.75pt solid #cbd5e1;
+      font-size: 7.8pt;
+      line-height: 1.3;
+      color: #334155;
+      text-align: justify;
     }
 
     /* ANEXO ÚNICO A4 Retrato */
     .anexo-unico-page {
-      margin-top: 24px;
-      border: 0.75pt solid #000000;
-      padding: 12px 16px 10px 16px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 2px dashed #cbd5e1;
       page-break-before: always;
       break-before: page;
-      page-break-inside: avoid;
-      break-inside: avoid;
     }
 
     .anexo-unico-title {
       font-family: "Arial Black", "Arial", sans-serif;
       text-align: center;
       font-weight: 900;
-      font-size: 11pt;
+      font-size: 12pt;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      line-height: 1.25;
-      margin-bottom: 2px;
+      letter-spacing: 0.6px;
+      line-height: 1.3;
+      margin-bottom: 4px;
     }
 
     .anexo-unico-sub {
       font-family: "Arial Black", "Arial", sans-serif;
       text-align: center;
       font-weight: 900;
-      font-size: 10pt;
+      font-size: 11.5pt;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
+      letter-spacing: 0.6px;
+      line-height: 1.3;
+      margin-bottom: 16px;
     }
 
     .anexo-a4-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px 16px;
+      gap: 18px 22px;
       justify-items: center;
       align-items: start;
     }
 
     .anexo-a4-item {
       width: 100%;
-      max-width: 290px;
+      max-width: 310px;
       text-align: center;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -1007,50 +1008,45 @@
 
     .anexo-a4-item.slot-5-center {
       grid-column: 1 / -1;
-      max-width: 290px;
+      max-width: 310px;
     }
 
     .anexo-a4-frame {
       width: 100%;
-      height: 175px;
-      border: 1.2px solid #000000;
+      height: 235px;
+      border: 1.5px solid #000000;
       background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 3px;
+      margin-bottom: 6px;
     }
 
     .anexo-a4-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center 50%;
       display: block;
       transition: transform 0.15s ease;
     }
 
-    .anexo-a4-label {
-      font-size: 9.5pt;
-      font-weight: 700;
+    .doc-ref-codigo {
+      margin-top: 10px;
+      font-size: 8.5pt;
+      color: #475569;
+      text-align: right;
+      font-family: "Courier New", Courier, monospace;
+      letter-spacing: 0.3px;
     }
 
-    .anexo-ref-ip {
+    .anexo-ref-codigo {
       text-align: center;
-      font-size: 9.5pt;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .doc-referencias-final {
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 0.6pt solid #64748b;
-      font-size: 7.5pt;
-      line-height: 1.3;
-      color: #334155;
-      text-align: justify;
+      font-size: 8.5pt;
+      color: #475569;
+      font-family: "Courier New", Courier, monospace;
+      margin-bottom: 10px;
     }
 
     .doc-govbr-espaco {
@@ -1341,7 +1337,7 @@
       flex-shrink: 0;
     }
 
-    /* Modo Vítima: mantém TODAS as fotos dos quadros visíveis e oculta nomes, percentuais, fontes e a Foto Comparada */
+    /* Modo Vítima: mantém TODAS as fotos dos quadros visíveis e oculta nomes, %, fontes e Foto Comparada */
     body.modo-vitima-ativo #facialAlvoContainer,
     body.modo-vitima-ativo .facial-badge-pct,
     body.modo-vitima-ativo .facial-nome-texto,
@@ -1352,17 +1348,24 @@
       display: none !important;
     }
 
-    /* Responsividade Celular */
-    @media (max-width: 768px) {
-      .aop-top-sticky {
+    /* Responsividade Celular (somente tela, nunca na impressão) */
+    @media screen and (max-width: 768px) {
+      body {
+        padding-top: 0;
+        padding-bottom: 24px;
+      }
+
+      .aop-sticky-top {
         position: static;
       }
 
       .aop-header {
+        position: static;
         flex-direction: column;
         align-items: stretch;
         padding: 10px 10px;
         gap: 10px;
+        margin-bottom: 12px;
       }
 
       .aop-header-brand {
@@ -1371,13 +1374,13 @@
       }
 
       .aop-logo-box {
-        width: 74px;
-        height: 74px;
+        width: 78px;
+        height: 78px;
       }
 
       .aop-logo-fallback {
-        width: 58px;
-        height: 58px;
+        width: 62px;
+        height: 62px;
       }
 
       .aop-flag-box {
@@ -1392,7 +1395,6 @@
 
       .tabs-nav {
         grid-template-columns: repeat(2, 1fr);
-        padding: 8px 10px;
       }
 
       .form-grid,
@@ -1401,7 +1403,7 @@
       }
 
       .print-document {
-        padding: 12px 10px;
+        padding: 14px 12px;
         font-size: 10.5pt;
       }
 
@@ -1411,11 +1413,7 @@
 
       .doc-sig-row-2 {
         grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .doc-sig-block-center {
-        max-width: 100%;
+        gap: 12px;
       }
     }
 
@@ -1426,9 +1424,8 @@
         margin: 10mm 12mm 13mm 12mm;
         @bottom-right {
           content: "Página " counter(page) " de " counter(pages);
-          font-family: "Times New Roman", Times, serif;
           font-size: 8.5pt;
-          color: #334155;
+          color: #475569;
         }
       }
 
@@ -1444,7 +1441,7 @@
         height: auto !important;
       }
 
-      .aop-top-sticky,
+      .aop-sticky-top,
       .aop-header,
       .no-print,
       .aop-header-actions,
@@ -1479,20 +1476,35 @@
         padding: 0 !important;
         margin: 0 !important;
         font-size: 10.5pt !important;
-        line-height: 1.4 !important;
+        line-height: 1.42 !important;
       }
 
-      .doc-auto-box {
+      .doc-page-box {
         border: 0.75pt solid #000000 !important;
-        padding: 12px 16px !important;
+        padding: 10px 14px !important;
         box-decoration-break: clone !important;
         -webkit-box-decoration-break: clone !important;
+      }
+
+      .doc-resp {
+        color: #0f2942 !important;
+        background-color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .doc-sig-row-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 20px !important;
+        margin-bottom: 12px !important;
+        text-align: center !important;
       }
 
       .anexo-unico-page {
         border: 0.75pt solid #000000 !important;
         margin-top: 0 !important;
-        padding: 10px 14px 8px 14px !important;
+        padding: 10px 14px !important;
         page-break-before: always !important;
         break-before: page !important;
         page-break-inside: avoid !important;
@@ -1504,9 +1516,17 @@
       }
 
       .anexo-unico-page .doc-print-logo {
-        width: 44px !important;
-        height: 44px !important;
+        height: 40px !important;
+      }
+
+      .anexo-unico-title {
+        font-size: 10.5pt !important;
         margin-bottom: 2px !important;
+      }
+
+      .anexo-unico-sub {
+        font-size: 10pt !important;
+        margin-bottom: 4px !important;
       }
 
       .anexo-a4-grid {
@@ -1516,53 +1536,57 @@
       }
 
       .anexo-a4-frame {
-        height: 162px !important;
+        height: 158px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .anexo-a4-label {
+        font-size: 9.5pt !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="aop-top-sticky no-print">
-    <!-- Cabeçalho Institucional -->
-    <header class="aop-header">
-      <div class="aop-header-brand">
-        <div class="aop-logo-box" id="aopLogoBox">
-          <img id="logoInstitucional" class="aop-logo-img" alt="Polícia Civil RS">
-          <svg id="logoFallback" class="aop-logo-fallback" viewBox="0 0 64 64" aria-label="Brasão Institucional Fallback" role="img">
-            <path d="M32 4 L56 14 V32 C56 46 44 56 32 60 C20 56 8 46 8 32 V14 Z" fill="#000000" stroke="#c59b27" stroke-width="3"/>
-            <path d="M32 14 L46 20 V31 C46 40 39 47 32 50 C25 47 18 40 18 31 V20 Z" fill="none" stroke="#ffffff" stroke-width="2"/>
-            <polygon points="32,20 35,28 43,28 36.5,33 39,41 32,36 25,41 27.5,33 21,28 29,28" fill="#c59b27"/>
-          </svg>
-        </div>
-        <div class="aop-title-group">
-          <h1>
-            <span class="pc-uf">ESTADO DO RIO GRANDE DO SUL</span>
-            <span class="pc-org">POLÍCIA CIVIL</span>
-            <span class="pc-regiao" id="headerRegiaoTexto"></span>
-            <span class="pc-unidade" id="headerDelegaciaTexto">DELEGACIA DE POLÍCIA</span>
-          </h1>
-          <p class="aop-subtitle-app">Auto de Reconhecimento de Pessoa por Fotografia</p>
-        </div>
-        <div class="aop-flag-box" id="aopFlagBox">
-          <img id="bandeiraRsImg" class="aop-flag-img" alt="Bandeira do Rio Grande do Sul">
-          <svg id="bandeiraRsFallback" class="aop-flag-rs" viewBox="0 0 90 60" role="img" aria-label="Bandeira do Rio Grande do Sul">
-            <rect width="90" height="60" fill="#d92525"/>
-            <polygon points="0,0 60,0 0,40" fill="#15803d"/>
-            <polygon points="90,60 30,60 90,20" fill="#facc15"/>
-            <ellipse cx="45" cy="30" rx="10" ry="12" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
-            <circle cx="45" cy="30" r="5" fill="#15803d"/>
-          </svg>
-        </div>
+  <!-- Topo Fixo: Cabeçalho + Abas -->
+  <div class="aop-sticky-top no-print">
+  <header class="aop-header">
+    <div class="aop-header-brand">
+      <div class="aop-logo-box" id="aopLogoBox" title="Clique para escolher/alterar a logo" style="cursor: pointer;">
+        <img id="logoInstitucional" class="aop-logo-img" alt="Polícia Civil RS">
+        <svg id="logoFallback" class="aop-logo-fallback" viewBox="0 0 64 64" aria-label="Brasão Institucional Fallback" role="img">
+          <path d="M32 4 L56 14 V32 C56 46 44 56 32 60 C20 56 8 46 8 32 V14 Z" fill="#000000" stroke="#c59b27" stroke-width="3"/>
+          <path d="M32 14 L46 20 V31 C46 40 39 47 32 50 C25 47 18 40 18 31 V20 Z" fill="none" stroke="#ffffff" stroke-width="2"/>
+          <polygon points="32,20 35,28 43,28 36.5,33 39,41 32,36 25,41 27.5,33 21,28 29,28" fill="#c59b27"/>
+        </svg>
       </div>
-      <div class="aop-header-actions no-print">
-        <button type="button" id="btnForcarAtualizacaoSistema" class="btn btn-sm" style="background:#b45309; color:#fff; border:1px solid #fde68a; border-radius:20px;" title="Limpa o cache antigo e força a atualização imediata para a versão mais recente, sem apagar os cadastros salvos">🔄 Atualizar Sistema</button>
-        <button type="button" id="btnModoNoturno" class="btn btn-sm" style="background: rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:20px;">🌙 Modo Noturno</button>
-        <button type="button" id="btnSalvarHeader" class="btn btn-sm" style="background:#c59b27; color:#000; border-radius:20px;">💾 Salvar Auto</button>
-        <div id="statusPersistencia" class="aop-status-persistencia">Rascunho local: pronto</div>
+      <div class="aop-title-group">
+        <h1>
+          <span class="pc-uf">ESTADO DO RIO GRANDE DO SUL</span>
+          <span class="pc-org">POLÍCIA CIVIL</span>
+          <span class="pc-regiao" id="headerRegiaoTexto"></span>
+          <span class="pc-unidade" id="headerDelegaciaTexto">DELEGACIA DE POLÍCIA</span>
+        </h1>
+        <p class="aop-subtitle-app">Auto de Reconhecimento de Pessoa por Fotografia</p>
       </div>
-    </header>
-
+      <div class="aop-flag-box" id="aopFlagBox" title="Clique para escolher/alterar a Bandeira do RS" style="cursor: pointer;">
+        <img id="bandeiraRsImg" class="aop-flag-img" alt="Bandeira do Rio Grande do Sul">
+        <svg id="bandeiraRsFallback" class="aop-flag-rs" viewBox="0 0 90 60" role="img" aria-label="Bandeira do Rio Grande do Sul">
+          <rect width="90" height="60" fill="#d92525"/>
+          <polygon points="0,0 60,0 0,40" fill="#15803d"/>
+          <polygon points="90,60 30,60 90,20" fill="#facc15"/>
+          <ellipse cx="45" cy="30" rx="10" ry="12" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+          <circle cx="45" cy="30" r="5" fill="#15803d"/>
+        </svg>
+      </div>
+    </div>
+    <div class="aop-header-actions no-print">
+      <button type="button" id="btnForcarAtualizacaoSistema" class="btn btn-sm" style="background:#b45309; color:#fff; border:1px solid #fde68a; border-radius:20px;" title="Limpa o cache antigo e força a atualização imediata para a versão mais recente, sem apagar os cadastros salvos">🔄 Atualizar Sistema</button>
+      <button type="button" id="btnModoNoturno" class="btn btn-sm" style="background: rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:20px;">🌙 Modo Noturno</button>
+      <button type="button" id="btnSalvarHeader" class="btn btn-sm" style="background:#c59b27; color:#000; border-radius:20px;">💾 Salvar Auto</button>
+      <div id="statusPersistencia" class="aop-status-persistencia">Rascunho local: pronto</div>
+    </div>
+  </header>
     <nav class="tabs-nav no-print" aria-label="Etapas do Reconhecimento Fotográfico">
       <button type="button" class="tab-btn active" data-tab="1">
         <span class="tab-step">Etapa 1 de 4</span>
@@ -1620,7 +1644,7 @@
               <button type="button" id="btnExportarUnidadeJson" class="btn btn-secondary btn-sm" title="Salvar cadastro da delegacia, delegados e policiais para usar em outro PC">📤 Exportar Cadastro (.json)</button>
               <label for="inputImportarUnidadeJson" class="btn btn-secondary btn-sm" style="margin:0;cursor:pointer;">📥 Importar Cadastro (.json)</label>
               <input type="file" id="inputImportarUnidadeJson" accept=".json" style="display:none;">
-              <button type="button" id="btnFixarPadraoDelegacia" class="btn btn-success btn-sm" title="Grava permanentemente a Região, Delegacia, Cidade, Delegado e Policial padrão para os próximos autos">💾 Fixar Padrão da Delegacia</button>
+              <button type="button" id="btnFixarPadraoDelegacia" class="btn btn-success btn-sm" title="Salva permanentemente a Região, Delegacia, Cidade, Delegado e Policial padrão para os próximos autos">💾 Fixar Padrão da Delegacia</button>
             </div>
           </div>
           <div id="boxColarListaOrgao" class="hidden" style="margin:8px 0 12px 0;padding:10px;border:1px dashed var(--cor-destaque);border-radius:6px;background:rgba(197,155,39,0.06);">
@@ -1711,22 +1735,22 @@
 
         <div class="section-box">
           <div class="field-toolbar">
-            <h3 style="margin:0;">Data e Numeração do Procedimento</h3>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <span id="badgeNumeroRec" style="font-size:0.78rem;font-weight:700;padding:3px 8px;border-radius:12px;background:rgba(197,155,39,0.16);border:1px solid var(--cor-destaque);">Nº Rec.: automático</span>
-              <button type="button" id="btnDataHoje" class="btn btn-secondary btn-sm">📅 Data de Hoje</button>
+            <h3 style="margin:0;">Data e Numeração do Auto (Opcional)</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="btnDataHoje" class="btn btn-secondary btn-sm">📅 Cidade + Data de Hoje</button>
+              <button type="button" id="btnSomenteDataHoje" class="btn btn-secondary btn-sm">📅 Somente a Data</button>
             </div>
           </div>
           <div class="form-grid">
             <div class="form-group">
-              <label for="inqueritoNumero">Inquérito Policial nº (prioritário se preenchido)</label>
+              <label for="inqueritoNumero">Inquérito Policial nº (prioritário para nº do reconhecimento)</label>
               <div class="voice-input-row">
                 <input type="text" id="inqueritoNumero" placeholder="Ex.: 123/2026/150901">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="inqueritoNumero" title="Ditar por voz">🎤</button>
               </div>
             </div>
             <div class="form-group">
-              <label for="ocorrenciaNumero">Ocorrência Policial nº</label>
+              <label for="ocorrenciaNumero">Ocorrência Policial nº (usado se não houver IP)</label>
               <div class="voice-input-row">
                 <input type="text" id="ocorrenciaNumero" placeholder="Ex.: 1234/2026/150910">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="ocorrenciaNumero" title="Ditar por voz">🎤</button>
@@ -1830,10 +1854,9 @@
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="delitoCapitulado" title="Ditar por voz">🎤</button>
               </div>
               <div class="chip-row">
-                <button type="button" class="chip-btn" data-target="delitoCapitulado" data-text="roubo a pedestre">Roubo a pedestre</button>
-                <button type="button" class="chip-btn" data-target="delitoCapitulado" data-text="roubo majorado">Roubo majorado</button>
-                <button type="button" class="chip-btn" data-target="delitoCapitulado" data-text="furto">Furto</button>
-                <button type="button" class="chip-btn" data-target="delitoCapitulado" data-text="homicídio">Homicídio</button>
+                <button type="button" class="chip-btn" data-target="delitoCapitulado" data-text="Roubo a Pedestre">Roubo</button>
+                <button type="button" class="chip-btn" data-target="delitoCapitulado" data-text="Furto Qualificado">Furto</button>
+                <button type="button" class="chip-btn" data-target="delitoCapitulado" data-text="Estelionato">Estelionato</button>
               </div>
             </div>
             <div class="form-group">
@@ -1843,9 +1866,9 @@
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="dataFato" title="Ditar por voz">🎤</button>
               </div>
               <div class="chip-row">
-                <button type="button" class="chip-btn" data-date-target="dataFato" data-date-offset="0">📅 Hoje</button>
-                <button type="button" class="chip-btn" data-date-target="dataFato" data-date-offset="-1">📅 Ontem</button>
-                <button type="button" class="chip-btn" data-date-target="dataFato" data-date-offset="-2">📅 Anteontem</button>
+                <button type="button" class="chip-btn btn-data-rel" data-offset="0">📅 Hoje</button>
+                <button type="button" class="chip-btn btn-data-rel" data-offset="-1">📅 Ontem</button>
+                <button type="button" class="chip-btn btn-data-rel" data-offset="-2">📅 Anteontem</button>
               </div>
             </div>
             <div class="form-group">
@@ -1876,18 +1899,18 @@
         </div>
       </section>
 
-      <!-- ETAPA 2: ENTREVISTA PRÉVIA E INDAGAÇÕES (A, B, C) -->
+      <!-- ETAPA 2: ENTREVISTA PRÉVIA (ITENS 1 A 12) E INDAGAÇÕES (A, B, C) -->
       <section id="tab-2" class="tab-panel">
         <div class="panel-header">
           <h2>2. Entrevista Prévia (Itens 1 a 12) e Indagações Legais</h2>
-          <p>Preencha sequencialmente os itens da entrevista prévia e responda às indagações (a), (b) e (c) com seleção Sim ou Não.</p>
+          <p>Preencha sequencialmente a entrevista prévia, use os botões de sugestão/metros/Sim-Não e registre as instruções formais.</p>
         </div>
 
         <div class="section-box">
-          <h3>Entrevista Prévia — Identificação e Descrição do Autor</h3>
+          <h3>Entrevista Prévia (Ordem Sequencial do Modelo Padrão)</h3>
           <div class="form-grid">
             <div class="form-group">
-              <label for="autodeclaracaoReconhecedor" class="campo-modelo-alerta">1. Autodeclaração de raça e cor do(a) reconhecedor(a):</label>
+              <label for="autodeclaracaoReconhecedor" class="campo-modelo-alerta">1 - Autodeclaração de raça e cor da vítima ou testemunha:</label>
               <select id="autodeclaracaoReconhecedor">
                 <option value="">Selecione...</option>
                 <option value="amarelo">amarelo</option>
@@ -1898,7 +1921,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="identificacaoRacialAlvo" class="campo-modelo-alerta">2. Percepção (heteroidentificação) de raça e cor do autor:</label>
+              <label for="identificacaoRacialAlvo" class="campo-modelo-alerta">2 - Percepção (heteroidentificação) de raça e cor do autor:</label>
               <select id="identificacaoRacialAlvo">
                 <option value="">Selecione...</option>
                 <option value="amarelo">amarelo</option>
@@ -1912,72 +1935,54 @@
 
           <div class="form-group">
             <div class="field-toolbar">
-              <label for="descricaoPessoa" class="campo-modelo-alerta" style="margin:0;">3. Descrição livre das características físicas gerais do autor:</label>
+              <label for="descricaoPessoa" class="campo-modelo-alerta" style="margin:0;">3 - Descrição livre das características físicas gerais do autor:</label>
               <button type="button" class="btn btn-voice btn-sm" data-voice-target="descricaoPessoa">🎤 Ditar</button>
             </div>
-            <textarea id="descricaoPessoa" rows="2" placeholder="Sexo, idade aparente, altura e peso estimados, compleição corporal, formato do rosto, olhos, pele, barba, cabelo..."></textarea>
+            <textarea id="descricaoPessoa" rows="2" placeholder="Sexo, idade aparente, altura e peso estimados, compleição, rosto, olhos, tom de pele, nariz, boca, barba, cabelos..."></textarea>
             <div class="chip-row">
-              <button type="button" class="chip-btn" data-target="descricaoPessoa" data-text="homem adulto, estatura mediana, compleição física normal, cabelos curtos escuros">Homem estatura mediana</button>
-              <button type="button" class="chip-btn" data-target="descricaoPessoa" data-text="homem jovem, magro, alto, cabelo curto, barba rala">Jovem magro/alto</button>
-              <button type="button" class="chip-btn" data-target="descricaoPessoa" data-text="não soube precisar detalhes físicos além da fisionomia">Apenas fisionomia</button>
+              <button type="button" class="chip-btn" data-target="descricaoPessoa" data-text="indivíduo do sexo masculino, estatura mediana, compleição magra, cabelos curtos escuros">Masculino, mediano, magro</button>
+              <button type="button" class="chip-btn" data-target="descricaoPessoa" data-text="indivíduo do sexo masculino, alto, compleição forte, com barba fechada">Masculino, alto, forte, barba</button>
             </div>
           </div>
 
           <div class="form-group">
             <div class="field-toolbar">
-              <label for="tracosEspecificos" style="margin:0;">4. Descrição de traços específicos do autor (cicatrizes, tatuagens, óculos, voz, vestimenta):</label>
+              <label for="tracosEspecificos" class="campo-modelo-alerta" style="margin:0;">4 - Traços específicos do autor (cicatrizes, tatuagens, óculos, voz, vestimenta):</label>
               <button type="button" class="btn btn-voice btn-sm" data-voice-target="tracosEspecificos">🎤 Ditar</button>
             </div>
-            <textarea id="tracosEspecificos" rows="2" placeholder="Cicatrizes, tatuagens, marcas de nascença, uso de óculos, acessórios, alterações de voz ou estilo de vestimenta..."></textarea>
+            <textarea id="tracosEspecificos" rows="2" placeholder="Cicatrizes, tatuagens, marcas de nascença, uso de óculos, acessórios, alterações de voz ou vestimenta..."></textarea>
             <div class="chip-row">
-              <button type="button" class="chip-btn" data-target="tracosEspecificos" data-text="não observou cicatrizes, tatuagens ou sinais particulares">Sem sinais observados</button>
-              <button type="button" class="chip-btn" data-target="tracosEspecificos" data-text="usava boné e moletom escuro no momento do fato">Boné/moletom escuro</button>
-              <button type="button" class="chip-btn" data-target="tracosEspecificos" data-text="possui tatuagem visível no braço/pescoço">Tatuagem visível</button>
-            </div>
-          </div>
-
-          <div class="form-grid">
-            <div class="form-group">
-              <div class="field-toolbar">
-                <label for="elementosComportamentais" style="margin:0;">5. Elementos comportamentais ou linguísticos:</label>
-                <button type="button" class="btn btn-voice btn-sm" data-voice-target="elementosComportamentais">🎤 Ditar</button>
-              </div>
-              <input type="text" id="elementosComportamentais" placeholder="Sotaque, gírias, modo de andar, gestos, expressões...">
-              <div class="chip-row">
-                <button type="button" class="chip-btn" data-target="elementosComportamentais" data-text="não notou sotaque ou gesto característico">Nada característico</button>
-                <button type="button" class="chip-btn" data-target="elementosComportamentais" data-text="mostrava-se agitado e agressivo durante a abordagem">Agitado/agressivo</button>
-              </div>
-            </div>
-            <div class="form-group">
-              <div class="field-toolbar">
-                <label for="outrasInformacoes" style="margin:0;">6. Outras informações espontaneamente fornecidas:</label>
-                <button type="button" class="btn btn-voice btn-sm" data-voice-target="outrasInformacoes">🎤 Ditar</button>
-              </div>
-              <input type="text" id="outrasInformacoes" placeholder="Outras informações relevantes...">
-              <div class="chip-row">
-                <button type="button" class="chip-btn" data-target="outrasInformacoes" data-text="nada mais acrescentou espontaneamente">Nada a acrescentar</button>
-              </div>
+              <button type="button" class="chip-btn" data-target="tracosEspecificos" data-text="não observou cicatrizes ou tatuagens aparentes">Sem tatuagens/cicatrizes visíveis</button>
+              <button type="button" class="chip-btn" data-target="tracosEspecificos" data-text="trajava moletom com capuz e calça jeans escura">Moletom c/ capuz e jeans</button>
             </div>
           </div>
 
           <div class="form-group">
             <div class="field-toolbar">
-              <label for="relatoFato" class="campo-modelo-alerta" style="margin:0;">Relato livre da dinâmica do fato:</label>
-              <button type="button" class="btn btn-voice btn-sm" data-voice-target="relatoFato">🎤 Ditar</button>
+              <label for="comportamentoAutor" class="campo-modelo-alerta" style="margin:0;">5 - Elementos comportamentais ou linguísticos (sotaque, gírias, andar, gestos):</label>
+              <button type="button" class="btn btn-voice btn-sm" data-voice-target="comportamentoAutor">🎤 Ditar</button>
             </div>
-            <textarea id="relatoFato" rows="2" placeholder="Relato livre de como o fato ocorreu..."></textarea>
+            <textarea id="comportamentoAutor" rows="2" placeholder="Sotaque, gírias, modo de andar, gestos recorrentes ou expressões faciais marcantes..."></textarea>
             <div class="chip-row">
-              <button type="button" class="chip-btn" data-target="relatoFato" data-text="foi abordado(a) pelo autor em via pública, ocasião em que visualizou claramente seu rosto">Abordagem em via pública</button>
-              <button type="button" class="chip-btn" data-target="relatoFato" data-text="visualizou o autor no momento da subtração dos bens">Visualizou na subtração</button>
+              <button type="button" class="chip-btn" data-target="comportamentoAutor" data-text="não notou sotaque ou gesto particular">Sem particularidade</button>
+              <button type="button" class="chip-btn" data-target="comportamentoAutor" data-text="falava em tom agressivo usando gírias locais">Tom agressivo / gírias</button>
             </div>
           </div>
-        </div>
 
-        <div class="section-box">
-          <h3>Condições de Visualização (Itens 7 a 12)</h3>
+          <div class="form-group">
+            <div class="field-toolbar">
+              <label for="outrasInfoEspontaneas" class="campo-modelo-alerta" style="margin:0;">6 - Outras informações espontaneamente fornecidas:</label>
+              <button type="button" class="btn btn-voice btn-sm" data-voice-target="outrasInfoEspontaneas">🎤 Ditar</button>
+            </div>
+            <textarea id="outrasInfoEspontaneas" rows="2" placeholder="Outras informações relevantes relatadas espontaneamente..."></textarea>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-target="outrasInfoEspontaneas" data-text="nada mais acrescentou espontaneamente">Nada mais acrescentou</button>
+            </div>
+          </div>
+
           <div class="form-grid-3">
             <div class="form-group">
-              <label for="tempoVisualizacao" class="campo-modelo-alerta">7. Tempo aproximado em que visualizou o rosto:</label>
+              <label for="tempoVisualizacao" class="campo-modelo-alerta">7 - Tempo aproximado de visualização do rosto:</label>
               <div class="voice-input-row">
                 <input type="text" id="tempoVisualizacao" placeholder="Ex.: cerca de 2 minutos">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="tempoVisualizacao" title="Ditar por voz">🎤</button>
@@ -1986,87 +1991,95 @@
                 <button type="button" class="chip-btn" data-target="tempoVisualizacao" data-text="alguns segundos">Segundos</button>
                 <button type="button" class="chip-btn" data-target="tempoVisualizacao" data-text="cerca de 1 minuto">~1 min</button>
                 <button type="button" class="chip-btn" data-target="tempoVisualizacao" data-text="cerca de 3 minutos">~3 min</button>
-                <button type="button" class="chip-btn" data-target="tempoVisualizacao" data-text="mais de 5 minutos">+5 min</button>
               </div>
             </div>
             <div class="form-group">
-              <label for="distanciaAproximada" class="campo-modelo-alerta">8. Distância aproximada do autor (metros):</label>
+              <label for="distanciaAproximada" class="campo-modelo-alerta">8 - Distância aproximada do autor:</label>
               <div class="voice-input-row">
-                <input type="text" id="distanciaAproximada" placeholder="Ex.: cerca de 2 metros">
+                <input type="text" id="distanciaAproximada" placeholder="Ex.: cerca de 3 metros">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="distanciaAproximada" title="Ditar por voz">🎤</button>
               </div>
               <div class="chip-row">
                 <button type="button" class="chip-btn" data-target="distanciaAproximada" data-text="menos de 1 metro">&lt;1m</button>
                 <button type="button" class="chip-btn" data-target="distanciaAproximada" data-text="cerca de 2 metros">~2m</button>
+                <button type="button" class="chip-btn" data-target="distanciaAproximada" data-text="cerca de 3 metros">~3m</button>
                 <button type="button" class="chip-btn" data-target="distanciaAproximada" data-text="cerca de 5 metros">~5m</button>
                 <button type="button" class="chip-btn" data-target="distanciaAproximada" data-text="cerca de 10 metros">~10m</button>
-                <button type="button" class="chip-btn" data-target="distanciaAproximada" data-text="cerca de 20 metros">~20m</button>
               </div>
             </div>
             <div class="form-group">
-              <label for="condicoesVisibilidade" class="campo-modelo-alerta">9. Ângulo de visão e iluminação do local:</label>
+              <label for="condicoesVisibilidade" class="campo-modelo-alerta">9 - Ângulo de visão e iluminação do local:</label>
               <div class="voice-input-row">
-                <input type="text" id="condicoesVisibilidade" placeholder="Ex.: visão frontal, luz do dia">
+                <input type="text" id="condicoesVisibilidade" placeholder="Ex.: frontal, boa iluminação">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="condicoesVisibilidade" title="Ditar por voz">🎤</button>
               </div>
               <div class="chip-row">
-                <button type="button" class="chip-btn" data-target="condicoesVisibilidade" data-text="visão frontal e nítida, em plena luz do dia">Frontal / Dia</button>
-                <button type="button" class="chip-btn" data-target="condicoesVisibilidade" data-text="visão frontal, com boa iluminação artificial">Frontal / Artificial</button>
-                <button type="button" class="chip-btn" data-target="condicoesVisibilidade" data-text="visão lateral/parcial, com pouca iluminação">Pouca iluminação</button>
+                <button type="button" class="chip-btn" data-target="condicoesVisibilidade" data-text="visão frontal, em plena luz do dia">Frontal / Dia</button>
+                <button type="button" class="chip-btn" data-target="condicoesVisibilidade" data-text="visão frontal, com boa iluminação artificial">Frontal / Ilum. boa</button>
+                <button type="button" class="chip-btn" data-target="condicoesVisibilidade" data-text="visão parcial, com pouca iluminação no local">Parcial / Pouca luz</button>
               </div>
             </div>
           </div>
 
-          <div class="form-grid-3" style="margin-top:6px;">
+          <div class="form-grid">
             <div class="form-group">
-              <label for="horaEstimadaFatos">10. Hora estimada dos fatos:</label>
+              <label for="horaEstimadaFato" class="campo-modelo-alerta">10 - Hora estimada dos fatos:</label>
               <div class="voice-input-row">
-                <input type="text" id="horaEstimadaFatos" placeholder="Ex.: por volta das 21h">
-                <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="horaEstimadaFatos" title="Ditar por voz">🎤</button>
+                <input type="text" id="horaEstimadaFato" placeholder="Ex.: por volta das 21h30min">
+                <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="horaEstimadaFato" title="Ditar por voz">🎤</button>
               </div>
               <div class="chip-row">
-                <button type="button" class="chip-btn" data-target="horaEstimadaFatos" data-text="durante a manhã">Manhã</button>
-                <button type="button" class="chip-btn" data-target="horaEstimadaFatos" data-text="durante a tarde">Tarde</button>
-                <button type="button" class="chip-btn" data-target="horaEstimadaFatos" data-text="durante a noite">Noite</button>
+                <button type="button" class="chip-btn" data-target="horaEstimadaFato" data-text="período da manhã">Manhã</button>
+                <button type="button" class="chip-btn" data-target="horaEstimadaFato" data-text="período da tarde">Tarde</button>
+                <button type="button" class="chip-btn" data-target="horaEstimadaFato" data-text="período da noite">Noite</button>
               </div>
             </div>
             <div class="form-group">
-              <label for="outrosFatoresPercepcao">11. Outros fatores relevantes à percepção visual:</label>
+              <label for="outrosFatoresPercepcao" class="campo-modelo-alerta">11 - Qualquer outro fator relevante à percepção visual:</label>
               <div class="voice-input-row">
-                <input type="text" id="outrosFatoresPercepcao" placeholder="Ex.: não usa óculos, sem obstáculos">
+                <input type="text" id="outrosFatoresPercepcao" placeholder="Ex.: sem obstáculos / nervosismo do momento">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="outrosFatoresPercepcao" title="Ditar por voz">🎤</button>
               </div>
               <div class="chip-row">
-                <button type="button" class="chip-btn" data-target="outrosFatoresPercepcao" data-text="nenhum fator impeditivo à visão">Sem impedimentos</button>
+                <button type="button" class="chip-btn" data-target="outrosFatoresPercepcao" data-text="nenhum fator impeditivo à visualização">Nenhum fator impeditivo</button>
               </div>
             </div>
-            <div class="form-group">
-              <label for="conhecimentoPrevio">12. Conhecimento prévio / contato anterior:</label>
-              <div class="voice-input-row">
-                <input type="text" id="conhecimentoPrevio" placeholder="Ex.: nunca o havia visto antes">
-                <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="conhecimentoPrevio" title="Ditar por voz">🎤</button>
-              </div>
-              <div class="chip-row">
-                <button type="button" class="chip-btn" data-target="conhecimentoPrevio" data-text="não conhecia nem nunca havia visto o autor antes">Não conhecia</button>
-                <button type="button" class="chip-btn" data-target="conhecimentoPrevio" data-text="já o conhecia de vista da região">Conhecia de vista</button>
-              </div>
+          </div>
+
+          <div class="form-group">
+            <div class="field-toolbar">
+              <label for="conhecimentoPrevio" class="campo-modelo-alerta" style="margin:0;">12 - Conhecimento prévio da pessoa (se já a conhecia ou teve contato anterior):</label>
+              <button type="button" class="btn btn-voice btn-sm" data-voice-target="conhecimentoPrevio">🎤 Ditar</button>
             </div>
+            <input type="text" id="conhecimentoPrevio" placeholder="Ex.: não conhecia anteriormente / já conhecia de vista no bairro">
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-target="conhecimentoPrevio" data-text="não conhecia a pessoa anteriormente">Não conhecia</button>
+              <button type="button" class="chip-btn" data-target="conhecimentoPrevio" data-text="já conhecia a pessoa de vista anteriormente">Conhecia de vista</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="field-toolbar">
+              <label for="relatoFato" class="campo-modelo-alerta" style="margin:0;">Relato livre da dinâmica do fato (complemento do Auto):</label>
+              <button type="button" class="btn btn-voice btn-sm" data-voice-target="relatoFato">🎤 Ditar</button>
+            </div>
+            <textarea id="relatoFato" rows="2" placeholder="Relato livre da dinâmica dos fatos..."></textarea>
           </div>
         </div>
 
         <div class="section-box">
-          <h3>Indagações Obrigatórias (a, b, c) e Instruções Formais</h3>
+          <h3>Indagações Obrigatórias (a, b, c) &amp; Instruções</h3>
           <div class="form-grid-3">
             <div class="form-group">
               <label for="indagacaoASel" class="campo-modelo-alerta">(a) Apresentada previamente alguma pessoa/foto?</label>
-              <div style="display:flex;gap:4px;margin-bottom:4px;">
-                <button type="button" class="chip-btn" data-set-select="indagacaoASel" data-set-val="Não">Não</button>
-                <button type="button" class="chip-btn" data-set-select="indagacaoASel" data-set-val="Sim">Sim</button>
-              </div>
               <select id="indagacaoASel">
                 <option value="Não">Não</option>
                 <option value="Sim">Sim</option>
               </select>
+              <div class="chip-row">
+                <button type="button" class="chip-btn btn-set-select" data-select="indagacaoASel" data-val="Não">Não</button>
+                <button type="button" class="chip-btn btn-set-select" data-select="indagacaoASel" data-val="Sim">Sim</button>
+              </div>
               <div class="voice-input-row" style="margin-top:4px;">
                 <input type="text" id="indagacaoADetalhe" placeholder="Complemento opcional (se Sim)">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="indagacaoADetalhe" title="Ditar por voz">🎤</button>
@@ -2074,14 +2087,14 @@
             </div>
             <div class="form-group">
               <label for="indagacaoBSel" class="campo-modelo-alerta">(b) Teve acesso ou visualizou alguma imagem?</label>
-              <div style="display:flex;gap:4px;margin-bottom:4px;">
-                <button type="button" class="chip-btn" data-set-select="indagacaoBSel" data-set-val="Não">Não</button>
-                <button type="button" class="chip-btn" data-set-select="indagacaoBSel" data-set-val="Sim">Sim</button>
-              </div>
               <select id="indagacaoBSel">
                 <option value="Não">Não</option>
                 <option value="Sim">Sim</option>
               </select>
+              <div class="chip-row">
+                <button type="button" class="chip-btn btn-set-select" data-select="indagacaoBSel" data-val="Não">Não</button>
+                <button type="button" class="chip-btn btn-set-select" data-select="indagacaoBSel" data-val="Sim">Sim</button>
+              </div>
               <div class="voice-input-row" style="margin-top:4px;">
                 <input type="text" id="indagacaoBDetalhe" placeholder="Complemento opcional (se Sim)">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="indagacaoBDetalhe" title="Ditar por voz">🎤</button>
@@ -2089,14 +2102,14 @@
             </div>
             <div class="form-group">
               <label for="indagacaoCSel" class="campo-modelo-alerta">(c) Conversou com policial/testemunha que induzisse?</label>
-              <div style="display:flex;gap:4px;margin-bottom:4px;">
-                <button type="button" class="chip-btn" data-set-select="indagacaoCSel" data-set-val="Não">Não</button>
-                <button type="button" class="chip-btn" data-set-select="indagacaoCSel" data-set-val="Sim">Sim</button>
-              </div>
               <select id="indagacaoCSel">
                 <option value="Não">Não</option>
                 <option value="Sim">Sim</option>
               </select>
+              <div class="chip-row">
+                <button type="button" class="chip-btn btn-set-select" data-select="indagacaoCSel" data-val="Não">Não</button>
+                <button type="button" class="chip-btn btn-set-select" data-select="indagacaoCSel" data-val="Sim">Sim</button>
+              </div>
               <div class="voice-input-row" style="margin-top:4px;">
                 <input type="text" id="indagacaoCDetalhe" placeholder="Complemento opcional (se Sim)">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="indagacaoCDetalhe" title="Ditar por voz">🎤</button>
@@ -2104,35 +2117,36 @@
             </div>
           </div>
 
-          <div class="alert-box alert-info" style="margin-top:8px;">
-            <strong>Cientificações automáticas constantes no Auto:</strong><br>
-            &bull; que a pessoa a ser reconhecida pode não estar entre as apresentadas;<br>
-            &bull; que, após observar as pessoas apresentadas, poderá reconhecer uma dessas, bem como não reconhecer nenhuma delas;<br>
-            &bull; que a apuração dos fatos continuará independentemente do resultado do reconhecimento; e<br>
-            &bull; que deverá indicar com suas próprias palavras o grau de confiança na sua resposta.
-          </div>
-
           <div class="form-grid-3" style="margin-top:8px;">
             <div class="form-group">
-              <label for="duvidaInstrucoesSel">Dúvida sobre as instruções formais?</label>
+              <label for="duvidaInstrucoesSel" class="campo-modelo-alerta">Tem alguma dúvida sobre as instruções?</label>
               <select id="duvidaInstrucoesSel">
                 <option value="Não">Não</option>
                 <option value="Sim">Sim</option>
               </select>
+              <div class="chip-row">
+                <button type="button" class="chip-btn btn-set-select" data-select="duvidaInstrucoesSel" data-val="Não">Não</button>
+                <button type="button" class="chip-btn btn-set-select" data-select="duvidaInstrucoesSel" data-val="Sim">Sim</button>
+              </div>
               <input type="text" id="duvidaInstrucoesDetalhe" placeholder="Quais? (se Sim)" style="margin-top:4px;">
             </div>
             <div class="form-group">
-              <label for="formaExibicao" class="campo-modelo-alerta">Forma de exibição das fotografias (ANEXO ÚNICO):</label>
-              <select id="formaExibicao">
-                <option value="simultânea">simultânea</option>
-                <option value="sequencial">sequencial</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="atoGravadoSel">Ato registrado por gravação audiovisual?</label>
+              <label for="atoGravadoSel" class="campo-modelo-alerta">Registro audiovisual (gravação do ato)?</label>
               <select id="atoGravadoSel">
                 <option value="Não">Não</option>
                 <option value="Sim">Sim</option>
+              </select>
+              <div class="chip-row">
+                <button type="button" class="chip-btn btn-set-select" data-select="atoGravadoSel" data-val="Não">Não</button>
+                <button type="button" class="chip-btn btn-set-select" data-select="atoGravadoSel" data-val="Sim">Sim</button>
+              </div>
+              <input type="text" id="atoGravadoDetalhe" placeholder="Justificativa / detalhe opcional" style="margin-top:4px;">
+            </div>
+            <div class="form-group">
+              <label for="formaExibicao" class="campo-modelo-alerta">Forma de exibição das fotografias:</label>
+              <select id="formaExibicao">
+                <option value="simultânea">simultânea</option>
+                <option value="sequencial">sequencial</option>
               </select>
             </div>
           </div>
@@ -2205,7 +2219,7 @@
             <label for="inputImportarRankingFacial" class="btn btn-primary btn-sm" style="margin:0;cursor:pointer;">📥 Importar Ranking Facial (.json)</label>
             <input type="file" id="inputImportarRankingFacial" accept=".json" style="display:none;">
             <button type="button" id="btnAplicarTop5Ranking" class="btn btn-success btn-sm hidden">🎯 Selecionar Top 5 Semelhantes + Embaralhar</button>
-            <button type="button" id="btnLimparRankingFacial" class="btn btn-danger btn-sm" title="Limpa a Foto Comparada e as candidatas do comparador para iniciar nova rodada">🗑️ Excluir Imagens do Reconhecimento (Nova Rodada)</button>
+            <button type="button" id="btnExcluirRankingFacial" class="btn btn-danger btn-sm" title="Limpa a Foto Comparada e as 5 candidatas para iniciar uma nova rodada">🗑️ Excluir Imagens do Reconhecimento (Nova Rodada)</button>
             <span id="statusRankingFacial" style="font-size:0.8rem;color:var(--cor-texto-suave);font-weight:600;">Nenhum ranking facial carregado.</span>
           </div>
           <div id="facialAlvoContainer" class="facial-alvo-box hidden"></div>
@@ -2326,16 +2340,6 @@
                 <input type="text" id="testemunha2Endereco" placeholder="Rua/nº, bairro, Cidade/Estado">
                 <button type="button" class="btn btn-voice btn-voice-mini" data-voice-target="testemunha2Endereco" title="Ditar por voz">🎤</button>
               </div>
-            </div>
-          </div>
-          <div class="form-grid" style="margin-top:8px;">
-            <div class="form-group">
-              <label for="responsavelLegalNome">Responsável Legal (se adolescente — opcional)</label>
-              <input type="text" id="responsavelLegalNome" placeholder="Deixe vazio se maior de idade">
-            </div>
-            <div class="form-group">
-              <label for="advogadoNomeOab">Advogado(a) / OAB (se presente — opcional)</label>
-              <input type="text" id="advogadoNomeOab" placeholder="Deixe vazio se não houver">
             </div>
           </div>
         </div>
@@ -2482,11 +2486,11 @@
 
   <footer class="aop-footer no-print">
     <div>Desenvolvedor: Policial Civil Josué Scott Hood Fernandes &mdash; Contato: 53 999279492</div>
-    <div id="sistemaVersaoRodape" style="margin-top: 4px; font-size: 0.78rem; color: #9ca3af;">RECONHECIMENTO FOTOGRÁFICO &mdash; Versão 55 (PWA)</div>
+    <div id="sistemaVersaoRodape" style="margin-top: 4px; font-size: 0.78rem; color: #9ca3af;">RECONHECIMENTO FOTOGRÁFICO &mdash; Versão 57 (PWA)</div>
   </footer>
 
   <script>
-    const APP_VERSAO_ATUAL = 55;
+    const APP_VERSAO_ATUAL = 57;
     const LOGO_FIXA = "";
     const LOGO_PRINT_FIXA = "";
     const BANDEIRA_FIXA = "";
@@ -2501,76 +2505,65 @@
       const imgBand = document.getElementById("bandeiraRsImg");
       const fallbackBand = document.getElementById("bandeiraRsFallback");
 
-      function atualizarLogoGlobal(src) {
-        window.__REC_LOGO_ATUAL__ = src || "";
-        if (typeof window.__REC_ATUALIZAR_DOC__ === "function") window.__REC_ATUALIZAR_DOC__();
-      }
-
-      function atualizarLogoPrintGlobal(src) {
-        window.__REC_LOGO_PRINT_ATUAL__ = src || "";
-        if (typeof window.__REC_ATUALIZAR_DOC__ === "function") window.__REC_ATUALIZAR_DOC__();
-      }
-
       function aplicarLogo(src) {
-        if (src && (src.startsWith("data:image/") || src.startsWith("./"))) {
+        if (src && (src.startsWith("data:image/") || src.endsWith(".png"))) {
           imgLogo.onload = function () {
             imgLogo.style.display = "block";
             fallbackLogo.style.display = "none";
-            atualizarLogoGlobal(src);
-          };
-          imgLogo.onerror = function () {
-            imgLogo.style.display = "none";
-            fallbackLogo.style.display = "block";
+            window.__REC_LOGO_ATUAL__ = src;
+            if (typeof window.__REC_ATUALIZAR_DOC__ === "function") window.__REC_ATUALIZAR_DOC__();
           };
           imgLogo.src = src;
         }
       }
 
       function aplicarLogoPrint(src) {
-        if (src && (src.startsWith("data:image/") || src.startsWith("./"))) {
-          atualizarLogoPrintGlobal(src);
+        if (src && (src.startsWith("data:image/") || src.endsWith(".png"))) {
+          window.__REC_LOGO_PRINT_ATUAL__ = src;
+          if (typeof window.__REC_ATUALIZAR_DOC__ === "function") window.__REC_ATUALIZAR_DOC__();
         }
       }
 
       function aplicarBandeira(src) {
-        if (src && (src.startsWith("data:image/") || src.startsWith("./"))) {
+        if (src && (src.startsWith("data:image/") || src.endsWith(".png"))) {
           imgBand.onload = function () {
             imgBand.style.display = "block";
             fallbackBand.style.display = "none";
-          };
-          imgBand.onerror = function () {
-            imgBand.style.display = "none";
-            fallbackBand.style.display = "block";
           };
           imgBand.src = src;
         }
       }
 
-      function carregarArquivoSeExistir(url, cb) {
-        if (location.protocol !== "http:" && location.protocol !== "https:") return;
-        fetch(url + "?v=" + APP_VERSAO_ATUAL, { cache: "no-store" })
-          .then(function (r) { return r.ok ? r.blob() : null; })
-          .then(function (blob) {
-            if (!blob || !blob.type.startsWith("image/")) return;
-            const rd = new FileReader();
-            rd.onload = function (e) {
-              const d = String((e.target && e.target.result) || "");
-              if (d.startsWith("data:image/")) cb(d);
-            };
-            rd.readAsDataURL(blob);
-          })
-          .catch(function () {});
+      async function tentarCarregarArquivoRepo(nomeArquivo) {
+        if (location.protocol !== "http:" && location.protocol !== "https:") return "";
+        try {
+          const resp = await fetch("./" + nomeArquivo + "?v=" + APP_VERSAO_ATUAL, { cache: "no-store" });
+          if (!resp.ok) return "";
+          const blob = await resp.blob();
+          return await new Promise(function (resolve) {
+            const r = new FileReader();
+            r.onload = function () { resolve(String(r.result || "")); };
+            r.onerror = function () { resolve(""); };
+            r.readAsDataURL(blob);
+          });
+        } catch (e) {
+          return "";
+        }
       }
 
-      const sLogo = (LOGO_FIXA && LOGO_FIXA.startsWith("data:image/")) ? LOGO_FIXA : (localStorage.getItem(LOGO_KEY) || "");
-      const sLogoPrint = (LOGO_PRINT_FIXA && LOGO_PRINT_FIXA.startsWith("data:image/")) ? LOGO_PRINT_FIXA : (localStorage.getItem(LOGO_PRINT_KEY) || "");
-      const sBand = (BANDEIRA_FIXA && BANDEIRA_FIXA.startsWith("data:image/")) ? BANDEIRA_FIXA : (localStorage.getItem(BAND_KEY) || "");
+      async function carregarVisuais() {
+        const sLogo = LOGO_FIXA || localStorage.getItem(LOGO_KEY) || (await tentarCarregarArquivoRepo("logo-app.png"));
+        if (sLogo) aplicarLogo(sLogo);
 
-      if (sLogo) aplicarLogo(sLogo); else carregarArquivoSeExistir("./logo-app.png", aplicarLogo);
-      if (sLogoPrint) aplicarLogoPrint(sLogoPrint); else carregarArquivoSeExistir("./logo-pdf.png", aplicarLogoPrint);
-      if (sBand) aplicarBandeira(sBand); else carregarArquivoSeExistir("./bandeira-rs.png", aplicarBandeira);
+        const sLogoPrint = LOGO_PRINT_FIXA || localStorage.getItem(LOGO_PRINT_KEY) || (await tentarCarregarArquivoRepo("logo-pdf.png"));
+        if (sLogoPrint) aplicarLogoPrint(sLogoPrint);
+
+        const sBand = BANDEIRA_FIXA || localStorage.getItem(BAND_KEY) || (await tentarCarregarArquivoRepo("bandeira-rs.png"));
+        if (sBand) aplicarBandeira(sBand);
+      }
+
+      carregarVisuais();
     })();
-  </script>
 
     (function inicializarModoNoturno() {
       const DARK_KEY = "rec_foto_dark_v1";
@@ -2660,12 +2653,10 @@
       }
 
       function gerarRefCodigo() {
-        const ipEl = document.getElementById("inqueritoNumero");
-        const ocEl = document.getElementById("ocorrenciaNumero");
-        const ip = ipEl ? ipEl.value.trim() : "";
-        const oc = ocEl ? ocEl.value.trim() : "";
-        if (ip) return "IP nº " + ip;
-        if (oc) return "Ocorrência nº " + oc;
+        const ip = (byId("inqueritoNumero") ? byId("inqueritoNumero").value : "").trim();
+        if (ip) return "IP " + ip;
+        const oc = (byId("ocorrenciaNumero") ? byId("ocorrenciaNumero").value : "").trim();
+        if (oc) return "OC " + oc;
         const d = new Date();
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -2681,16 +2672,12 @@
         "delegadoNome", "delegadoCargo", "escrivaoNome", "escrivaoCargo",
         "reconhecedorNome", "reconhecedorQualificacao",
         "delitoCapitulado", "dataFato", "enderecoFato", "justificativaFotografia",
-        "autodeclaracaoReconhecedor", "identificacaoRacialAlvo", "descricaoPessoa",
-        "tracosEspecificos", "elementosComportamentais", "outrasInformacoes", "relatoFato",
-        "distanciaAproximada", "tempoVisualizacao", "condicoesVisibilidade",
-        "horaEstimadaFatos", "outrosFatoresPercepcao", "conhecimentoPrevio",
+        "autodeclaracaoReconhecedor", "identificacaoRacialAlvo", "descricaoPessoa", "tracosEspecificos", "comportamentoAutor", "outrasInfoEspontaneas", "relatoFato",
+        "distanciaAproximada", "tempoVisualizacao", "condicoesVisibilidade", "horaEstimadaFato", "outrosFatoresPercepcao", "conhecimentoPrevio",
         "indagacaoASel", "indagacaoADetalhe", "indagacaoBSel", "indagacaoBDetalhe",
-        "indagacaoCSel", "indagacaoCDetalhe", "duvidaInstrucoesSel", "duvidaInstrucoesDetalhe",
-        "formaExibicao", "atoGravadoSel",
+        "indagacaoCSel", "indagacaoCDetalhe", "duvidaInstrucoesSel", "duvidaInstrucoesDetalhe", "atoGravadoSel", "atoGravadoDetalhe", "formaExibicao",
         "resultadoPalavras", "grauConfianca",
-        "testemunha1Nome", "testemunha1Endereco", "testemunha2Nome", "testemunha2Endereco",
-        "responsavelLegalNome", "advogadoNomeOab"
+        "testemunha1Nome", "testemunha1Endereco", "testemunha2Nome", "testemunha2Endereco"
       ];
 
       let delegadosSalvos = [];
@@ -2720,7 +2707,6 @@
       let rankingFacialDados = [];
       let rankingFacialAlvo = null;
       let ultimoRankingModificado = 0;
-      const STORAGE_RANKING_DESCARTADO_KEY = "rec_foto_ranking_descartado_v1";
       let timerMonitorRanking = null;
       let modoVitimaAtivo = false;
       const HANDLE_DB_NAME = "rec_foto_handles_v1";
@@ -2776,15 +2762,8 @@
         if (!state.refCodigo) state.refCodigo = gerarRefCodigo();
       }
 
-      function atualizarBadgeNumeroRec() {
-        state.refCodigo = gerarRefCodigo();
-        const b = byId("badgeNumeroRec");
-        if (b) b.textContent = "Nº Rec.: " + state.refCodigo;
-      }
-
       function salvarRascunho() {
         sincronizarCamposParaEstado();
-        atualizarBadgeNumeroRec();
         try {
           localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(state));
           const st = byId("statusPersistencia");
@@ -2867,7 +2846,7 @@
         const cidade = (byId("cidadeAuto") ? byId("cidadeAuto").value : "").trim();
         const dataExtenso = dia + " de " + mes + " de " + ano + ".";
 
-        byId("autoDia").value = dia;
+                byId("autoDia").value = dia;
         byId("autoMes").value = mes;
         byId("autoAnoExtenso").value = anoPorExtenso(ano);
         salvarRascunho();
@@ -3186,10 +3165,7 @@
         try {
           const rkHandle = await dirHandle.getFileHandle("ranking_facial.json");
           const rkFile = await rkHandle.getFile();
-          const sigIni = String(rkFile.lastModified || 0) + "_" + String(rkFile.size || 0);
-          const descIni = localStorage.getItem(STORAGE_RANKING_DESCARTADO_KEY) || "";
           ultimoRankingModificado = Number(rkFile.lastModified || 0);
-          if (sigIni === descIni) throw new Error("Descartado");
           const rkText = await rkFile.text();
           const rkParsed = JSON.parse(rkText);
           if (rkParsed && Array.isArray(rkParsed.ranking)) {
@@ -3361,7 +3337,7 @@
           s.nomeArquivo = "";
           s.fonte = "";
           s.zoom = 100;
-          s.posY = "50%";
+          s.posY = "20%";
         });
         state.slots[0].dataUrl = itemAlvo.dataUrl;
         state.slots[0].nomeArquivo = itemAlvo.fileName;
@@ -3665,13 +3641,7 @@
             const im = document.createElement("img");
             im.src = slot.dataUrl;
             im.alt = "Fotografia Nº " + slot.num;
-            if (slot.posY === "contain") {
-              im.style.objectFit = "contain";
-              im.style.objectPosition = "center center";
-            } else {
-              im.style.objectFit = "cover";
-              im.style.objectPosition = "center " + (slot.posY || "50%");
-            }
+            im.style.objectPosition = "center " + (slot.posY || "50%");
             im.style.transform = "scale(" + ((Number(slot.zoom) || 100) / 100) + ")";
             prev.appendChild(im);
           } else {
@@ -3698,7 +3668,7 @@
             });
             const selPos = document.createElement("select");
             selPos.title = "Alinhamento vertical no quadro";
-            [["50%", "Centro"], ["15%", "Rosto"], ["5%", "Topo"], ["80%", "Base"], ["contain", "Inteira (sem corte)"]].forEach(function (op) {
+            [["50%", "Centro"], ["12%", "Rosto"], ["5%", "Topo"], ["85%", "Base"]].forEach(function (op) {
               const o = document.createElement("option");
               o.value = op[0];
               o.textContent = op[1];
@@ -3708,15 +3678,7 @@
             selPos.addEventListener("change", function () {
               slot.posY = selPos.value;
               const imgPrev = prev.querySelector("img");
-              if (imgPrev) {
-                if (slot.posY === "contain") {
-                  imgPrev.style.objectFit = "contain";
-                  imgPrev.style.objectPosition = "center center";
-                } else {
-                  imgPrev.style.objectFit = "cover";
-                  imgPrev.style.objectPosition = "center " + slot.posY;
-                }
-              }
+              if (imgPrev) imgPrev.style.objectPosition = "center " + slot.posY;
               salvarRascunho();
             });
             adj.appendChild(lblZ);
@@ -3792,16 +3754,19 @@
           const d = (c[detKey] || "").trim();
           return d ? (s + " (" + d + ")") : s;
         }
+        const ipVal = vOpcional("inqueritoNumero");
+        const ocVal = vOpcional("ocorrenciaNumero");
+        state.refCodigo = ipVal ? ("IP " + ipVal) : (ocVal ? ("OC " + ocVal) : (state.refCodigo || gerarRefCodigo()));
 
         return {
-          ocorrenciaNumero: vOpcional("ocorrenciaNumero"),
-          inqueritoNumero: vOpcional("inqueritoNumero"),
+          ocorrenciaNumero: ocVal,
+          inqueritoNumero: ipVal,
           dia: v("autoDia", "__"),
           mes: v("autoMes", "________"),
           anoExtenso: v("autoAnoExtenso", "dois mil e __________"),
           horaInicio: vOpcional("horaInicioAto"),
           horaFim: vOpcional("horaFimAto"),
-          refCodigo: gerarRefCodigo(),
+          refCodigo: state.refCodigo,
           govBr: !!state.chkAssinaturaGovBr,
           regiaoPolicial: vOpcional("regiaoPolicial"),
           cidade: v("cidadeAuto", "____________"),
@@ -3819,30 +3784,28 @@
           autodeclara: v("autodeclaracaoReconhecedor", "(amarelo/branco/indígena/pardo/preto)"),
           identifica: v("identificacaoRacialAlvo", "(amarelo/branco/indígena/pardo/preto)"),
           descreve: v("descricaoPessoa", "(relato livre)"),
-          tracos: v("tracosEspecificos", "nada informou"),
-          comportamento: v("elementosComportamentais", "nada informou"),
-          outrasInfo: v("outrasInformacoes", "nada mais acrescentou"),
-          relatoFato: v("relatoFato", "(relato livre)"),
+          tracos: v("tracosEspecificos", "(não informado)"),
+          comportamento: v("comportamentoAutor", "(não informado)"),
+          outrasInfo: v("outrasInfoEspontaneas", "(não informado)"),
           tempo: v("tempoVisualizacao", "(resposta)"),
           distancia: v("distanciaAproximada", "(resposta)"),
           iluminacao: v("condicoesVisibilidade", "(resposta)"),
-          horaEstimada: v("horaEstimadaFatos", "não soube precisar"),
-          outrosFatores: v("outrosFatoresPercepcao", "nenhum fator impeditivo"),
-          conhecimentoPrevio: v("conhecimentoPrevio", "não conhecia previamente"),
+          horaFato: v("horaEstimadaFato", "(resposta)"),
+          outrosFatores: v("outrosFatoresPercepcao", "(nenhum fator impeditivo)"),
+          conhecimento: v("conhecimentoPrevio", "(não informado)"),
+          relatoFato: vOpcional("relatoFato"),
           respA: respInd("indagacaoASel", "indagacaoADetalhe"),
           respB: respInd("indagacaoBSel", "indagacaoBDetalhe"),
           respC: respInd("indagacaoCSel", "indagacaoCDetalhe"),
-          duvida: respInd("duvidaInstrucoesSel", "duvidaInstrucoesDetalhe"),
+          duvidaInst: respInd("duvidaInstrucoesSel", "duvidaInstrucoesDetalhe"),
+          atoGravado: respInd("atoGravadoSel", "atoGravadoDetalhe"),
           exibicao: v("formaExibicao", "simultânea"),
-          atoGravado: v("atoGravadoSel", "Não"),
           resultado: v("resultadoPalavras", "(descrever com as próprias palavras do reconhecedor)"),
-          confianca: v("grauConfianca", "(descrever o grau de confiança que o reconhecedor atribui ao reconhecimento)"),
+          confianca: v("grauConfianca", "(descrever o grau de confiança)"),
           t1Nome: v("testemunha1Nome", "NOME DA TESTEMUNHA 1"),
           t1End: v("testemunha1Endereco", "Rua/nº, bairro, Cidade/Estado"),
           t2Nome: v("testemunha2Nome", "NOME DA TESTEMUNHA 2"),
-          t2End: v("testemunha2Endereco", "Rua/nº, bairro, Cidade/Estado"),
-          respLegal: vOpcional("responsavelLegalNome"),
-          advogadoOab: vOpcional("advogadoNomeOab")
+          t2End: v("testemunha2Endereco", "Rua/nº, bairro, Cidade/Estado")
         };
       }
 
@@ -3864,7 +3827,6 @@
           (d.horaInicio ? ", às " + d.horaInicio : "") +
           ", nesta cidade de " + d.cidade + ", Estado do Rio Grande do Sul, compareceu no(a) " +
           d.delegacia + ", o(a) Sr.(a) " + d.reconhecedor + ", " + d.qualif +
-          (d.respLegal ? ", acompanhado(a) de seu responsável legal " + d.respLegal : "") +
           ", a partir desse momento denominado(a) RECONHECEDOR(A), com a finalidade de realizar o reconhecimento fotográfico do(a) autor(a) do delito de " +
           d.delito + " ocorrido em " + d.dataFato + " no(a) " + d.enderecoFato +
           ", tendo em vista que " + d.justificativa + "."
@@ -3877,48 +3839,39 @@
         out.push("4 - Traços específicos do autor: " + d.tracos + ";");
         out.push("5 - Elementos comportamentais ou linguísticos: " + d.comportamento + ";");
         out.push("6 - Outras informações espontâneas: " + d.outrasInfo + ";");
-        out.push("Relato do fato: " + d.relatoFato + ".");
-        out.push("7 - Tempo aproximado de visualização do rosto: " + d.tempo + "; 8 - Distância aproximada: " + d.distancia + "; 9 - Ângulo de visão e iluminação: " + d.iluminacao + ";");
-        out.push("10 - Hora estimada dos fatos: " + d.horaEstimada + "; 11 - Outros fatores relevantes à percepção visual: " + d.outrosFatores + "; 12 - Conhecimento prévio/contato anterior: " + d.conhecimentoPrevio + ".");
+        out.push("7 - Tempo aproximado de visualização do rosto: " + d.tempo + ";");
+        out.push("8 - Distância aproximada do autor: " + d.distancia + ";");
+        out.push("9 - Ângulo de visão e iluminação: " + d.iluminacao + ";");
+        out.push("10 - Hora estimada dos fatos: " + d.horaFato + ";");
+        out.push("11 - Outros fatores relevantes à percepção visual: " + d.outrosFatores + ";");
+        out.push("12 - Conhecimento prévio da pessoa: " + d.conhecimento + ".");
+        if (d.relatoFato) out.push("Relato da dinâmica dos fatos: " + d.relatoFato + ".");
         out.push("");
         out.push(
-          "Ao(À) reconhecedor(a) foi indagado: (a) se lhe foi apresentada previamente alguma pessoa e/ou fotografia como sendo da pessoa a ser reconhecida; " +
-          "(b) se teve acesso ou visualizou alguma imagem da pessoa a ser reconhecida e " +
-          "(c) se conversou com algum policial ou testemunha a respeito das características da pessoa a ser reconhecida que, de alguma forma, induzisse a sua resposta, " +
-          "tendo respondido: (a) " + d.respA + "; (b) " + d.respB + " e (c) " + d.respC + "."
+          "Ao(À) reconhecedor(a) foi indagado: (a) se lhe foi apresentada previamente alguma pessoa/fotografia: " + d.respA +
+          "; (b) se teve acesso ou visualizou alguma imagem: " + d.respB +
+          "; e (c) se conversou com policial/testemunha que induzisse a resposta: " + d.respC + "."
         );
-        out.push("Declara, ainda, o(a) reconhecedor(a) estar ciente:");
-        out.push("- que a pessoa a ser reconhecida pode não estar entre as apresentadas;");
-        out.push("- que, após observar as pessoas apresentadas, poderá reconhecer uma dessas, bem como não reconhecer nenhuma delas;");
-        out.push("- que a apuração dos fatos continuará independentemente do resultado do reconhecimento e");
-        out.push("- que deverá indicar com suas próprias palavras o grau de confiança na sua resposta.");
-        out.push("Indagado(a) se possuía dúvida sobre as instruções formais: " + d.duvida + ". Ato gravado: " + d.atoGravado + ".");
+        out.push("Instruções formais recebidas e compreendidas (I a IV). Dúvida sobre as instruções: " + d.duvidaInst + ". Registro audiovisual (gravação do ato): " + d.atoGravado + ".");
         out.push("");
-        out.push("Por fim, a autoridade policial determinou que lhe fossem exibidas as fotografias constantes no documento anexo (ANEXO ÚNICO), as quais foram exibidas de forma " + d.exibicao + ", sem identificação, sendo:");
+        out.push("As fotografias constantes no ANEXO ÚNICO foram exibidas de forma " + d.exibicao + ", sem identificação, sendo:");
         state.slots.forEach(function (s) {
           out.push("Nº " + s.num + " – " + ((s.fonte || "").trim() || "(informar fonte)") + ".");
         });
         out.push("");
-        out.push(
-          "Após a visualização, na presença do signatário e das testemunhas abaixo qualificadas, pelo(a) reconhecedor(a) foi dito que: " +
-          d.resultado + ", atribuindo a este reconhecimento o seguinte grau de confiança: " + d.confianca + "."
-        );
+        out.push("Resultado: " + d.resultado + ". Grau de confiança: " + d.confianca + ".");
         out.push("Nada mais havendo a registrar, foi o presente Auto encerrado" + (d.horaFim ? " às " + d.horaFim : "") + " e assinado. Eu, " + d.escrivao + ", " + d.escrivaoCargo + ", o digitei.");
         out.push("");
-        out.push(d.delegado + " — " + d.delegadoCargo + " | " + d.escrivao + " — " + d.escrivaoCargo);
+        out.push(d.delegado + " (" + d.delegadoCargo + ") | " + d.escrivao + " (" + d.escrivaoCargo + ")");
         out.push(d.reconhecedor + " — Reconhecedor(a)");
-        if (d.respLegal) out.push(d.respLegal + " — Responsável Legal");
-        if (d.advogadoOab) out.push(d.advogadoOab + " — Advogado(a)/OAB");
-        out.push(d.t1Nome + " — Testemunha 1 — Endereço: " + d.t1End);
-        out.push(d.t2Nome + " — Testemunha 2 — Endereço: " + d.t2End);
-        out.push("");
-        out.push("Referências: Art. 226 e Art. 228 do Decreto-lei nº 3.689 de 3 de outubro de 1941 – Código de Processo Penal (CPP); Protocolo Nacional de Reconhecimento de Pessoas em Procedimentos Criminais – Portaria do Ministro 1122/2016.");
+        out.push(d.t1Nome + " (Testemunha 1 - " + d.t1End + ") | " + d.t2Nome + " (Testemunha 2 - " + d.t2End + ")");
+        out.push("Referências: Art. 226 e Art. 228 do Decreto-lei nº 3.689/1941 (CPP); Portaria MJ 1122/2016.");
         return out.join("\n");
       }
 
       function montarLogoPrintHtml() {
         const logoSrc = window.__REC_LOGO_PRINT_ATUAL__ || window.__REC_LOGO_ATUAL__ || "";
-        if (logoSrc && (logoSrc.startsWith("data:image/") || logoSrc.startsWith("./"))) {
+        if (logoSrc && logoSrc.startsWith("data:image/")) {
           return '<img class="doc-print-logo" src="' + logoSrc + '" alt="Logo Institucional">';
         }
         return '<svg class="doc-print-logo" viewBox="0 0 64 64" aria-hidden="true">' +
@@ -3928,28 +3881,24 @@
           '</svg>';
       }
 
-      function respSpan(txt) {
-        return '<span class="doc-resp">' + escHtml(txt) + '</span>';
-      }
-
       function renderizarDocumentoFinal() {
         const cont = byId("documentoFinal");
         if (!cont) return;
         const d = obterDadosTextoAuto();
+        function rSpan(txt) {
+          return '<span class="doc-resp">' + escHtml(txt) + '</span>';
+        }
 
         let htmlFontes = "";
         state.slots.forEach(function (s) {
-          htmlFontes += '<p><strong>Nº ' + s.num + '</strong> – ' + respSpan((s.fonte || "").trim() || "(informar fonte)") + '.</p>';
+          htmlFontes += '<p><strong>Nº ' + s.num + '</strong> – ' + rSpan((s.fonte || "").trim() || "(informar fonte)") + '.</p>';
         });
 
         let htmlAnexoFotos = "";
         state.slots.forEach(function (s, idx) {
           const extraClass = idx === 4 ? " slot-5-center" : "";
-          const pos = s.posY || "50%";
-          const fitCss = pos === "contain"
-            ? "object-fit:contain;object-position:center center;"
-            : "object-fit:cover;object-position:center " + escHtml(pos) + ";";
-          const stZoom = "transform:scale(" + ((Number(s.zoom) || 100) / 100) + ");" + fitCss;
+          const posY = s.posY || "50%";
+          const stZoom = "transform-origin:center " + escHtml(posY) + ";transform:scale(" + ((Number(s.zoom) || 100) / 100) + ");object-position:center " + escHtml(posY) + ";";
           const innerImg = s.dataUrl
             ? '<img src="' + s.dataUrl + '" alt="Fotografia Nº ' + s.num + '" style="' + stZoom + '">'
             : '<span style="color:#64748b;font-size:10pt;">(Sem fotografia)</span>';
@@ -3961,35 +3910,16 @@
         });
 
         let topMetaHtml = "";
-        if (d.inqueritoNumero) topMetaHtml += '<div><strong>Inquérito Policial nº:</strong> ' + respSpan(d.inqueritoNumero) + '</div>';
-        if (d.ocorrenciaNumero) topMetaHtml += '<div><strong>Ocorrência Policial nº:</strong> ' + respSpan(d.ocorrenciaNumero) + '</div>';
+        if (d.inqueritoNumero) topMetaHtml += '<div><strong>Inquérito Policial nº:</strong> ' + rSpan(d.inqueritoNumero) + '</div>';
+        if (d.ocorrenciaNumero) topMetaHtml += '<div><strong>Ocorrência Policial nº:</strong> ' + rSpan(d.ocorrenciaNumero) + '</div>';
 
         const logoPrintHtml = montarLogoPrintHtml();
-
-        // Assinaturas extras (Responsável Legal / Advogado)
-        const extrasSig = [];
-        if (d.respLegal) {
-          extrasSig.push('<div class="doc-sig-block"><div class="doc-sig-line"><strong>' + escHtml(d.respLegal) + '</strong></div><div>Responsável Legal.</div></div>');
-        }
-        if (d.advogadoOab) {
-          extrasSig.push('<div class="doc-sig-block"><div class="doc-sig-line"><strong>' + escHtml(d.advogadoOab) + '</strong></div><div>Advogado(a) / OAB.</div></div>');
-        }
-
-        let sigReconhecedorHtml = "";
-        if (extrasSig.length > 0) {
-          sigReconhecedorHtml =
-            '<div class="doc-sig-row-2">' +
-              '<div class="doc-sig-block"><div class="doc-sig-line"><strong>' + escHtml(d.reconhecedor) + '</strong></div><div>Reconhecedor(a).</div></div>' +
-              extrasSig[0] +
-            '</div>' +
-            (extrasSig[1] ? '<div class="doc-sig-block-center">' + extrasSig[1] + '</div>' : '');
-        } else {
-          sigReconhecedorHtml =
-            '<div class="doc-sig-block-center"><div class="doc-sig-line"><strong>' + escHtml(d.reconhecedor) + '</strong></div><div>Reconhecedor(a).</div></div>';
-        }
+        const refIpAnexoHtml = d.inqueritoNumero
+          ? '<div class="anexo-ref-codigo">Referência: Inquérito Policial nº ' + escHtml(d.inqueritoNumero) + '</div>'
+          : '';
 
         cont.innerHTML =
-          '<div class="doc-auto-box">' +
+          '<div class="doc-page-box">' +
             '<div class="doc-print-header">' +
               logoPrintHtml +
               '<div class="doc-print-uf">ESTADO DO RIO GRANDE DO SUL</div>' +
@@ -4000,84 +3930,63 @@
             (topMetaHtml ? '<div class="doc-top-meta-box">' + topMetaHtml + '</div>' : '') +
             '<div class="doc-main-title">AUTO DE RECONHECIMENTO DE PESSOA POR FOTOGRAFIA</div>' +
             '<p class="doc-paragraph">' +
-              'Ao(s) ' + respSpan(d.dia) + ' dia(s) do mês de ' + respSpan(d.mes) + ' do ano de ' + respSpan(d.anoExtenso) +
-              (d.horaInicio ? ', às ' + respSpan(d.horaInicio) : '') +
-              ', nesta cidade de ' + respSpan(d.cidade) + ', Estado do Rio Grande do Sul, compareceu no(a) ' + respSpan(d.delegacia) +
-              ', o(a) Sr.(a) ' + respSpan(d.reconhecedor) + ', ' + respSpan(d.qualif) +
-              (d.respLegal ? ', acompanhado(a) de seu responsável legal ' + respSpan(d.respLegal) : '') +
+              'Ao(s) ' + rSpan(d.dia) + ' dia(s) do mês de ' + rSpan(d.mes) + ' do ano de ' + rSpan(d.anoExtenso) +
+              (d.horaInicio ? ', às ' + rSpan(d.horaInicio) : '') +
+              ', nesta cidade de ' + rSpan(d.cidade) + ', Estado do Rio Grande do Sul, compareceu no(a) ' + rSpan(d.delegacia) +
+              ', o(a) Sr.(a) ' + rSpan(d.reconhecedor) + ', ' + rSpan(d.qualif) +
               ', a partir desse momento denominado(a) RECONHECEDOR(A), com a finalidade de realizar o reconhecimento fotográfico do(a) autor(a) do delito de ' +
-              respSpan(d.delito) + ' ocorrido em ' + respSpan(d.dataFato) + ' no(a) ' + respSpan(d.enderecoFato) +
-              ', tendo em vista que ' + respSpan(d.justificativa) + '.' +
+              rSpan(d.delito) + ' ocorrido em ' + rSpan(d.dataFato) + ' no(a) ' + rSpan(d.enderecoFato) +
+              ', tendo em vista que ' + rSpan(d.justificativa) + '.' +
             '</p>' +
             '<p class="doc-paragraph">' +
-              'A seguir, por determinação do(a) ' + escHtml(d.delegadoCargo) + ' ' + respSpan(d.delegado) + ', deu-se sequência ao reconhecimento, iniciando-se pela entrevista prévia, nos seguintes termos:' +
+              'A seguir, por determinação do(a) ' + escHtml(d.delegadoCargo) + ' ' + rSpan(d.delegado) + ', deu-se sequência ao reconhecimento, iniciando-se pela entrevista prévia, nos seguintes termos:' +
             '</p>' +
-            '<p class="doc-paragraph">1 – Autodeclaração de raça e cor do(a) reconhecedor(a): ' + respSpan(d.autodeclara) + ';</p>' +
-            '<p class="doc-paragraph">2 – Percepção (heteroidentificação) de raça e cor do autor: ' + respSpan(d.identifica) + ';</p>' +
-            '<p class="doc-paragraph">3 – Características físicas gerais do autor: ' + respSpan(d.descreve) + ';</p>' +
-            '<p class="doc-paragraph">4 – Traços específicos do autor: ' + respSpan(d.tracos) + ';</p>' +
-            '<p class="doc-paragraph">5 – Elementos comportamentais ou linguísticos: ' + respSpan(d.comportamento) + ';</p>' +
-            '<p class="doc-paragraph">6 – Outras informações espontâneas: ' + respSpan(d.outrasInfo) + ';</p>' +
-            '<p class="doc-paragraph">Relato livre do fato: ' + respSpan(d.relatoFato) + '.</p>' +
+            '<p class="doc-paragraph"><strong>1</strong> - Autodeclaração de raça e cor do(a) reconhecedor(a): ' + rSpan(d.autodeclara) + ';</p>' +
+            '<p class="doc-paragraph"><strong>2</strong> - Percepção (heteroidentificação) de raça e cor do autor: ' + rSpan(d.identifica) + ';</p>' +
+            '<p class="doc-paragraph"><strong>3</strong> - Características físicas gerais do autor: ' + rSpan(d.descreve) + ';</p>' +
+            '<p class="doc-paragraph"><strong>4</strong> - Traços específicos do autor: ' + rSpan(d.tracos) + ';</p>' +
+            '<p class="doc-paragraph"><strong>5</strong> - Elementos comportamentais ou linguísticos: ' + rSpan(d.comportamento) + ';</p>' +
+            '<p class="doc-paragraph"><strong>6</strong> - Outras informações espontaneamente fornecidas: ' + rSpan(d.outrasInfo) + ';</p>' +
+            '<p class="doc-paragraph"><strong>7</strong> - Tempo aproximado de visualização do rosto: ' + rSpan(d.tempo) + '; <strong>8</strong> - Distância aproximada do autor: ' + rSpan(d.distancia) + ';</p>' +
+            '<p class="doc-paragraph"><strong>9</strong> - Ângulo de visão e iluminação: ' + rSpan(d.iluminacao) + '; <strong>10</strong> - Hora estimada dos fatos: ' + rSpan(d.horaFato) + ';</p>' +
+            '<p class="doc-paragraph"><strong>11</strong> - Outros fatores relevantes à percepção visual: ' + rSpan(d.outrosFatores) + '; <strong>12</strong> - Conhecimento prévio: ' + rSpan(d.conhecimento) + '.</p>' +
+            (d.relatoFato ? '<p class="doc-paragraph"><strong>Relato da dinâmica dos fatos:</strong> ' + rSpan(d.relatoFato) + '.</p>' : '') +
             '<p class="doc-paragraph">' +
-              '7 – Tempo aproximado de visualização do rosto: ' + respSpan(d.tempo) + '; ' +
-              '8 – Distância aproximada: ' + respSpan(d.distancia) + '; ' +
-              '9 – Ângulo de visão e iluminação do local: ' + respSpan(d.iluminacao) + ';' +
+              'Ao(À) reconhecedor(a) foi indagado: <strong>(a)</strong> se lhe foi apresentada previamente alguma pessoa/fotografia: ' + rSpan(d.respA) +
+              '; <strong>(b)</strong> se teve acesso ou visualizou alguma imagem: ' + rSpan(d.respB) +
+              '; e <strong>(c)</strong> se conversou com policial/testemunha que induzisse sua resposta: ' + rSpan(d.respC) + '.' +
             '</p>' +
+            '<p class="doc-paragraph">Declara, ainda, o(a) reconhecedor(a) estar ciente de que: (I) a pessoa a ser reconhecida pode não estar entre as apresentadas; (II) poderá reconhecer uma delas ou não reconhecer nenhuma; (III) a apuração dos fatos continuará independentemente do resultado; e (IV) deverá indicar com suas próprias palavras o grau de confiança. Dúvida sobre as instruções: ' + rSpan(d.duvidaInst) + '. Gravação do ato: ' + rSpan(d.atoGravado) + '.</p>' +
             '<p class="doc-paragraph">' +
-              '10 – Hora estimada dos fatos: ' + respSpan(d.horaEstimada) + '; ' +
-              '11 – Outros fatores relevantes à percepção visual: ' + respSpan(d.outrosFatores) + '; ' +
-              '12 – Conhecimento prévio ou contato anterior: ' + respSpan(d.conhecimentoPrevio) + '.' +
-            '</p>' +
-            '<p class="doc-paragraph">' +
-              'Ao(À) reconhecedor(a) foi indagado: (a) se lhe foi apresentada previamente alguma pessoa e/ou fotografia como sendo da pessoa a ser reconhecida; ' +
-              '(b) se teve acesso ou visualizou alguma imagem da pessoa a ser reconhecida e ' +
-              '(c) se conversou com algum policial ou testemunha a respeito das características da pessoa a ser reconhecida que, de alguma forma, induzisse a sua resposta, ' +
-              'tendo respondido: (a) ' + respSpan(d.respA) + '; (b) ' + respSpan(d.respB) + ' e (c) ' + respSpan(d.respC) + '.' +
-            '</p>' +
-            '<p class="doc-paragraph">Declara, ainda, o(a) reconhecedor(a) estar ciente:</p>' +
-            '<ul class="doc-bullets">' +
-              '<li>- que a pessoa a ser reconhecida pode não estar entre as apresentadas;</li>' +
-              '<li>- que, após observar as pessoas apresentadas, poderá reconhecer uma dessas, bem como não reconhecer nenhuma delas;</li>' +
-              '<li>- que a apuração dos fatos continuará independentemente do resultado do reconhecimento e</li>' +
-              '<li>- que deverá indicar com suas próprias palavras o grau de confiança na sua resposta.</li>' +
-            '</ul>' +
-            '<p class="doc-paragraph">' +
-              'Indagado(a) se possuía alguma dúvida sobre as instruções formais: ' + respSpan(d.duvida) + '. ' +
-              'Ato registrado por gravação audiovisual: ' + respSpan(d.atoGravado) + '.' +
-            '</p>' +
-            '<p class="doc-paragraph">' +
-              'Por fim, a autoridade policial determinou que lhe fossem exibidas as fotografias constantes no documento anexo (ANEXO ÚNICO), as quais foram exibidas de forma ' +
-              respSpan(d.exibicao) + ', sem identificação, sendo:' +
+              'Por fim, a autoridade policial determinou que lhe fossem exibidas as fotografias constantes no ANEXO ÚNICO, de forma ' +
+              rSpan(d.exibicao) + ', sem identificação, sendo:' +
             '</p>' +
             '<div class="doc-fontes-list">' + htmlFontes + '</div>' +
             '<p class="doc-paragraph">' +
-              'Após a visualização, na presença do signatário e das testemunhas abaixo qualificadas, pelo(a) reconhecedor(a) foi dito que: ' +
-              respSpan(d.resultado) + ', atribuindo a este reconhecimento o seguinte grau de confiança: ' + respSpan(d.confianca) + '.' +
+              'Após a visualização, na presença do signatário e das testemunhas, pelo(a) reconhecedor(a) foi dito que: ' +
+              rSpan(d.resultado) + ', atribuindo o seguinte grau de confiança: ' + rSpan(d.confianca) + '.' +
             '</p>' +
-            '<p class="doc-paragraph">Nada mais havendo a registrar, foi o presente Auto encerrado' + (d.horaFim ? ' às ' + respSpan(d.horaFim) : '') + ' e assinado. Eu, ' + respSpan(d.escrivao) + ', ' + escHtml(d.escrivaoCargo) + ', o digitei.</p>' +
+            '<p class="doc-paragraph">Nada mais havendo a registrar, foi o presente Auto encerrado' + (d.horaFim ? ' às ' + rSpan(d.horaFim) : '') + ' e assinado. Eu, ' + rSpan(d.escrivao) + ', ' + escHtml(d.escrivaoCargo) + ', o digitei.</p>' +
             '<div class="doc-signatures">' +
               '<div class="doc-sig-row-2">' +
                 '<div class="doc-sig-block">' +
                   (d.govBr ? '<div class="doc-govbr-espaco">Espaço reservado — Assinatura Digital gov.br</div>' : '') +
-                  '<div class="doc-sig-line"><strong>' + escHtml(d.delegado) + '</strong></div>' +
-                  '<div>' + escHtml(d.delegadoCargo) + '.</div>' +
+                  '<div class="doc-sig-line"><strong>' + escHtml(d.delegado) + '</strong><br>' + escHtml(d.delegadoCargo) + '</div>' +
                 '</div>' +
                 '<div class="doc-sig-block">' +
                   (d.govBr ? '<div class="doc-govbr-espaco">Espaço reservado — Assinatura Digital gov.br</div>' : '') +
-                  '<div class="doc-sig-line"><strong>' + escHtml(d.escrivao) + '</strong></div>' +
-                  '<div>' + escHtml(d.escrivaoCargo) + '.</div>' +
+                  '<div class="doc-sig-line"><strong>' + escHtml(d.escrivao) + '</strong><br>' + escHtml(d.escrivaoCargo) + '</div>' +
                 '</div>' +
               '</div>' +
-              sigReconhecedorHtml +
+              '<div class="doc-sig-block" style="margin:0 auto 10px auto;">' +
+                '<div class="doc-sig-line"><strong>' + escHtml(d.reconhecedor) + '</strong><br>Reconhecedor(a)</div>' +
+              '</div>' +
               '<div class="doc-sig-row-2">' +
                 '<div class="doc-sig-block">' +
-                  '<div class="doc-sig-line"><strong>' + escHtml(d.t1Nome) + '</strong></div>' +
-                  '<div>Testemunha 1<br><span style="font-size:9pt;">Endereço: ' + escHtml(d.t1End) + '.</span></div>' +
+                  '<div class="doc-sig-line"><strong>' + escHtml(d.t1Nome) + '</strong><br>Testemunha 1<br><span style="font-size:8.5pt;">End.: ' + escHtml(d.t1End) + '</span></div>' +
                 '</div>' +
                 '<div class="doc-sig-block">' +
-                  '<div class="doc-sig-line"><strong>' + escHtml(d.t2Nome) + '</strong></div>' +
-                  '<div>Testemunha 2<br><span style="font-size:9pt;">Endereço: ' + escHtml(d.t2End) + '.</span></div>' +
+                  '<div class="doc-sig-line"><strong>' + escHtml(d.t2Nome) + '</strong><br>Testemunha 2<br><span style="font-size:8.5pt;">End.: ' + escHtml(d.t2End) + '</span></div>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -4092,9 +4001,11 @@
             '</div>' +
             '<div class="anexo-unico-title">AUTO DE RECONHECIMENTO DE PESSOA POR FOTOGRAFIA</div>' +
             '<div class="anexo-unico-sub">ANEXO ÚNICO</div>' +
-            (d.inqueritoNumero ? '<div class="anexo-ref-ip">Referência: Inquérito Policial nº ' + escHtml(d.inqueritoNumero) + '</div>' : '') +
+            refIpAnexoHtml +
             '<div class="anexo-a4-grid">' + htmlAnexoFotos + '</div>' +
-            '<div class="doc-referencias-final"><strong>Referências:</strong> Art. 226 e Art. 228 do Decreto-lei nº 3.689 de 3 de outubro de 1941 – Código de Processo Penal (CPP); Protocolo Nacional de Reconhecimento de Pessoas em Procedimentos Criminais – Portaria do Ministro 1122/2016.</div>' +
+            '<div class="doc-referencias-final">' +
+              '<strong>Referências:</strong> Art. 226 e Art. 228 do Decreto-lei nº 3.689 de 3 de outubro de 1941 – Código de Processo Penal (CPP); Protocolo Nacional de Reconhecimento de Pessoas em Procedimentos Criminais – Portaria do Ministro 1122/2016.' +
+            '</div>' +
           '</div>';
       }
 
@@ -4293,35 +4204,7 @@
       });
 
       if (byId("btnDataHoje")) byId("btnDataHoje").addEventListener("click", function () { preencherDataHoje(false); });
-
-      document.querySelectorAll("[data-date-target]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          const t = byId(b.dataset.dateTarget);
-          if (!t) return;
-          const off = Number(b.dataset.dateOffset || 0);
-          const d = new Date();
-          d.setDate(d.getDate() + off);
-          t.value = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
-          salvarRascunho();
-        });
-      });
-
-      document.querySelectorAll("[data-set-select]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          const sel = byId(b.dataset.setSelect);
-          if (!sel) return;
-          sel.value = b.dataset.setVal || "Não";
-          salvarRascunho();
-        });
-      });
-
-      if (byId("btnFixarPadraoDelegacia")) {
-        byId("btnFixarPadraoDelegacia").addEventListener("click", function () {
-          salvarConfigUnidade();
-          salvarRascunho();
-          window.alert("Padrão da Delegacia, Região, Cidade e Autoridades fixado permanentemente para os próximos autos!");
-        });
-      }
+      if (byId("btnSomenteDataHoje")) byId("btnSomenteDataHoje").addEventListener("click", function () { preencherDataHoje(true); });
       if (byId("btnIndexarTexto")) byId("btnIndexarTexto").addEventListener("click", indexarTextoColado);
       if (byId("btnLimparTriagem")) {
         byId("btnLimparTriagem").addEventListener("click", function () {
@@ -5057,13 +4940,25 @@
       function carregarConfigPermanente() {
         try {
           const u = JSON.parse(localStorage.getItem(STORAGE_UNIDADE_KEY) || "{}");
-          const regPadrao = (u && u.regiaoPolicial) || "DPI - 7.ª REGIÃO POLICIAL";
-          const delPadrao = (u && u.delegacia) || "DELEGACIA DE SÃO JOSÉ DO NORTE";
-          const cidPadrao = (u && u.cidade) || "São José do Norte";
-          if (byId("regiaoPolicial") && !byId("regiaoPolicial").value.trim()) byId("regiaoPolicial").value = regPadrao;
-          if (byId("delegaciaDepartamento") && !byId("delegaciaDepartamento").value.trim()) byId("delegaciaDepartamento").value = delPadrao;
-          if (byId("cidadeAuto") && !byId("cidadeAuto").value.trim()) byId("cidadeAuto").value = cidPadrao;
+          if (byId("regiaoPolicial") && !byId("regiaoPolicial").value.trim()) {
+            byId("regiaoPolicial").value = (u && u.regiaoPolicial) ? u.regiaoPolicial : "DPI - 7.ª REGIÃO POLICIAL";
+          }
+          if (byId("delegaciaDepartamento") && !byId("delegaciaDepartamento").value.trim()) {
+            byId("delegaciaDepartamento").value = (u && u.delegacia) ? u.delegacia : "DELEGACIA DE SÃO JOSÉ DO NORTE";
+          }
+          if (byId("cidadeAuto") && !byId("cidadeAuto").value.trim()) {
+            byId("cidadeAuto").value = (u && u.cidade) ? u.cidade : "São José do Norte";
+          }
           if (u && typeof u === "object") {
+            if (u.regiaoPolicial && byId("regiaoPolicial") && !byId("regiaoPolicial").value.trim()) {
+              byId("regiaoPolicial").value = u.regiaoPolicial;
+            }
+            if (u.delegacia && byId("delegaciaDepartamento") && !byId("delegaciaDepartamento").value.trim()) {
+              byId("delegaciaDepartamento").value = u.delegacia;
+            }
+            if (u.cidade && byId("cidadeAuto") && !byId("cidadeAuto").value.trim()) {
+              byId("cidadeAuto").value = u.cidade;
+            }
             if (u.caminhoPastaRede && byId("caminhoPastaRede")) {
               byId("caminhoPastaRede").value = u.caminhoPastaRede;
             }
@@ -5385,7 +5280,7 @@
           state.refCodigo = gerarRefCodigo();
           state.chkAssinaturaGovBr = false;
           state.campos = {};
-          state.slots.forEach(function (s) { s.dataUrl = ""; s.nomeArquivo = ""; s.fonte = ""; s.zoom = 100; s.posY = "50%"; });
+          state.slots.forEach(function (s) { s.dataUrl = ""; s.nomeArquivo = ""; s.fonte = ""; s.zoom = 100; s.posY = "20%"; });
           carregarConfigPermanente();
           renderizarListaDelegados();
           renderizarListaPoliciais();
@@ -5505,9 +5400,8 @@
             const rkHandle = await pastaCompartilhadaHandle.getFileHandle("ranking_facial.json");
             const rkFile = await rkHandle.getFile();
             const mod = Number(rkFile.lastModified || 0);
-            const sig = String(mod) + "_" + String(rkFile.size || 0);
-            const desc = localStorage.getItem(STORAGE_RANKING_DESCARTADO_KEY) || "";
-            if (mod && mod !== ultimoRankingModificado && sig !== desc) {
+            const tsDesc = Number(localStorage.getItem("rec_foto_ranking_descartado_ts") || 0);
+            if (mod && mod !== ultimoRankingModificado && mod !== tsDesc) {
               ultimoRankingModificado = mod;
               const rkParsed = JSON.parse(await rkFile.text());
               if (rkParsed && Array.isArray(rkParsed.ranking) && rkParsed.ranking.length > 0) {
@@ -5626,35 +5520,6 @@
         renderizarGaleriaBanco();
       }
 
-      if (byId("btnLimparRankingFacial")) {
-        byId("btnLimparRankingFacial").addEventListener("click", async function () {
-          try {
-            if (pastaCompartilhadaHandle && typeof pastaCompartilhadaHandle.getFileHandle === "function") {
-              try {
-                const rkHandle = await pastaCompartilhadaHandle.getFileHandle("ranking_facial.json");
-                const rkFile = await rkHandle.getFile();
-                const sig = String(rkFile.lastModified || 0) + "_" + String(rkFile.size || 0);
-                localStorage.setItem(STORAGE_RANKING_DESCARTADO_KEY, sig);
-                if (typeof pastaCompartilhadaHandle.removeEntry === "function") {
-                  await pastaCompartilhadaHandle.removeEntry("ranking_facial.json").catch(function () {});
-                }
-              } catch (eR) {}
-            }
-          } catch (e) {}
-          rankingFacialDados = [];
-          rankingFacialAlvo = null;
-          const alvoBox = byId("facialAlvoContainer");
-          const resBox = byId("facialRankingResultado");
-          const st = byId("statusRankingFacial");
-          const btnTop5 = byId("btnAplicarTop5Ranking");
-          if (alvoBox) { alvoBox.innerHTML = ""; alvoBox.classList.add("hidden"); }
-          if (resBox) { resBox.innerHTML = ""; resBox.classList.add("hidden"); }
-          if (btnTop5) btnTop5.classList.add("hidden");
-          if (st) st.textContent = "Imagens da comparação removidas. Pronto para nova rodada.";
-          renderizarGaleriaBanco();
-        });
-      }
-
       if (byId("btnToggleModoVitima")) {
         byId("btnToggleModoVitima").addEventListener("click", function () {
           modoVitimaAtivo = !modoVitimaAtivo;
@@ -5700,7 +5565,7 @@
             s.nomeArquivo = "";
             s.fonte = "";
             s.zoom = 100;
-            s.posY = "50%";
+            s.posY = "20%";
           });
           top5.forEach(function (rk, idx) {
             if (idx >= 5) return;
@@ -5737,6 +5602,61 @@
         });
       }
 
+      if (byId("btnFixarPadraoDelegacia")) {
+        byId("btnFixarPadraoDelegacia").addEventListener("click", function () {
+          salvarConfigUnidade();
+          salvarRascunho();
+          window.alert("Padrão da Delegacia, Região, Cidade e Autoridades fixado para os próximos autos!");
+        });
+      }
+
+      document.querySelectorAll(".btn-data-rel").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const off = Number(b.dataset.offset) || 0;
+          const dt = new Date();
+          dt.setDate(dt.getDate() + off);
+          const f = String(dt.getDate()).padStart(2, "0") + "/" + String(dt.getMonth() + 1).padStart(2, "0") + "/" + dt.getFullYear();
+          if (byId("dataFato")) {
+            byId("dataFato").value = f;
+            salvarRascunho();
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-set-select").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const sel = byId(b.dataset.select);
+          if (sel) {
+            sel.value = b.dataset.val;
+            salvarRascunho();
+          }
+        });
+      });
+
+      if (byId("btnExcluirRankingFacial")) {
+        byId("btnExcluirRankingFacial").addEventListener("click", async function () {
+          if (ultimoRankingModificado) {
+            try { localStorage.setItem("rec_foto_ranking_descartado_ts", String(ultimoRankingModificado)); } catch (e) {}
+          }
+          rankingFacialDados = [];
+          rankingFacialAlvo = null;
+          if (pastaCompartilhadaHandle && typeof pastaCompartilhadaHandle.removeEntry === "function") {
+            try { await pastaCompartilhadaHandle.removeEntry("ranking_facial.json"); } catch (eRm) {}
+          }
+          if (byId("facialAlvoContainer")) {
+            byId("facialAlvoContainer").innerHTML = "";
+            byId("facialAlvoContainer").classList.add("hidden");
+          }
+          if (byId("facialRankingResultado")) {
+            byId("facialRankingResultado").innerHTML = "";
+            byId("facialRankingResultado").classList.add("hidden");
+          }
+          if (byId("btnAplicarTop5Ranking")) byId("btnAplicarTop5Ranking").classList.add("hidden");
+          if (byId("statusRankingFacial")) byId("statusRankingFacial").textContent = "Comparação excluída. Pronto para nova rodada.";
+          renderizarGaleriaBanco();
+        });
+      }
+
       window.__REC_INIT__ = function () {
         carregarIndiceBanco();
         carregarAutosSalvos();
@@ -5761,44 +5681,59 @@
 
     (function inicializarPwaEAtualizacao() {
       const btnAtualizar = document.getElementById("btnForcarAtualizacaoSistema");
-      const VERSION_KEY = "rec_foto_versao_vista_v1";
-      const PREV_KEY = "rec_foto_versao_antes_atualizar_v1";
-      const VERSAO_NUM = (typeof APP_VERSAO_ATUAL === "number") ? APP_VERSAO_ATUAL : 55;
+      const VERSAO_ATUAL = 57;
+      const KEY_VER_INSTALADA = "rec_foto_versao_instalada";
+      const KEY_VER_ANTERIOR = "rec_foto_versao_anterior_upd";
+      const KEY_UPD_PENDENTE = "rec_foto_update_pendente";
 
-      const rodape = document.getElementById("sistemaVersaoRodape");
-      if (rodape) rodape.textContent = "RECONHECIMENTO FOTOGRÁFICO — Versão " + VERSAO_NUM + " (PWA)";
+      function exibirToastAtualizacao(texto) {
+        const el = document.createElement("div");
+        el.className = "no-print";
+        el.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:9999;background:#15803d;color:#fff;padding:12px 18px;border-radius:10px;border:2px solid #86efac;box-shadow:0 8px 24px rgba(0,0,0,0.3);font-weight:700;font-size:0.9rem;max-width:380px;display:flex;align-items:center;gap:10px;";
+        el.innerHTML = '<span>' + texto + '</span><button type="button" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font-weight:800;">✕</button>';
+        el.querySelector("button").addEventListener("click", function () { el.remove(); });
+        document.body.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 9000);
+      }
 
-      try {
-        const pediuAtualizar = localStorage.getItem(PREV_KEY);
-        if (pediuAtualizar !== null) {
-          localStorage.removeItem(PREV_KEY);
-          const vAnt = Number(pediuAtualizar || 0);
-          const msg = (vAnt && vAnt !== VERSAO_NUM)
-            ? "✅ Sistema atualizado da Versão " + vAnt + " para a Versão " + VERSAO_NUM + " (PWA)!"
-            : "✅ Sistema atualizado! Você está na Versão " + VERSAO_NUM + " (PWA).";
-          const toast = document.createElement("div");
-          toast.className = "no-print";
-          toast.style.cssText = "position:fixed;bottom:18px;right:18px;z-index:9999;background:#15803d;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.3);font-weight:700;font-size:0.88rem;";
-          toast.textContent = msg;
-          document.body.appendChild(toast);
-          setTimeout(function () { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 6000);
+      function verificarAvisoAtualizacao() {
+        const rodape = document.getElementById("sistemaVersaoRodape");
+        if (rodape) rodape.innerHTML = "RECONHECIMENTO FOTOGRÁFICO &mdash; Versão " + VERSAO_ATUAL + " (PWA)";
+        const pendente = localStorage.getItem(KEY_UPD_PENDENTE) === "1";
+        const verAnterior = Number(localStorage.getItem(KEY_VER_ANTERIOR) || 0);
+        const verInstalada = Number(localStorage.getItem(KEY_VER_INSTALADA) || 0);
+        const temParamUrl = location.search.indexOf("atualizado=") >= 0;
+
+        if (pendente || temParamUrl) {
+          localStorage.removeItem(KEY_UPD_PENDENTE);
+          localStorage.removeItem(KEY_VER_ANTERIOR);
+          if (verAnterior && verAnterior !== VERSAO_ATUAL) {
+            exibirToastAtualizacao("✅ Sistema atualizado da Versão " + verAnterior + " para a Versão " + VERSAO_ATUAL + " (PWA)!");
+          } else {
+            exibirToastAtualizacao("✅ Sistema atualizado! Versão " + VERSAO_ATUAL + " (PWA) ativa.");
+          }
+        } else if (verInstalada && verInstalada !== VERSAO_ATUAL) {
+          exibirToastAtualizacao("✅ App atualizado automaticamente para a Versão " + VERSAO_ATUAL + " (PWA)!");
         }
-        localStorage.setItem(VERSION_KEY, String(VERSAO_NUM));
-      } catch (e) {}
+        try { localStorage.setItem(KEY_VER_INSTALADA, String(VERSAO_ATUAL)); } catch (e) {}
+      }
 
       async function forcarAtualizacaoCompleta() {
         const ehWeb = (location.protocol === "https:" || location.protocol === "http:");
         if (!ehWeb) {
-          if (window.confirm("Você está usando o arquivo direto de uma pasta (modo local).\n\nDeseja recarregar a tela agora?")) {
+          if (window.confirm("Você está usando o arquivo direto de uma pasta (modo local).\n\nPara atualizar neste modo, substitua este HTML pelo arquivo novo na pasta.\n\nDeseja recarregar a tela agora?")) {
             window.location.reload();
           }
           return;
         }
-        try { localStorage.setItem(PREV_KEY, String(VERSAO_NUM)); } catch (e) {}
         if (btnAtualizar) {
           btnAtualizar.disabled = true;
-          btnAtualizar.textContent = "⏳ Atualizando...";
+          btnAtualizar.textContent = "⏳ Atualizando p/ v" + VERSAO_ATUAL + "...";
         }
+        try {
+          localStorage.setItem(KEY_VER_ANTERIOR, localStorage.getItem(KEY_VER_INSTALADA) || String(VERSAO_ATUAL));
+          localStorage.setItem(KEY_UPD_PENDENTE, "1");
+        } catch (e) {}
         try {
           if ("caches" in window) {
             const keys = await caches.keys();
@@ -5818,7 +5753,10 @@
         window.location.replace(urlLimpa);
       }
 
-      if (btnAtualizar) btnAtualizar.addEventListener("click", forcarAtualizacaoCompleta);
+      if (btnAtualizar) {
+        btnAtualizar.addEventListener("click", forcarAtualizacaoCompleta);
+      }
+      verificarAvisoAtualizacao();
 
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
         window.addEventListener("load", function () {
@@ -5828,9 +5766,16 @@
               window.location.reload();
             }, { once: true });
           }
-          navigator.serviceWorker.register("./sw.js?v=" + VERSAO_NUM, { updateViaCache: "none" })
+          navigator.serviceWorker.register("./sw.js?v=57", { updateViaCache: "none" })
             .then(function (reg) {
-              if (reg && typeof reg.update === "function") reg.update().catch(function () {});
+              if (reg && typeof reg.update === "function") {
+                reg.update().catch(function () {});
+              }
+              document.addEventListener("visibilitychange", function () {
+                if (document.visibilityState === "visible" && reg && typeof reg.update === "function") {
+                  reg.update().catch(function () {});
+                }
+              });
             })
             .catch(function () {});
         });
