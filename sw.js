@@ -1,10 +1,10 @@
-const CACHE_NAME = "escriba-pwa-v49";
+const CACHE_NAME = "escriba-pwa-v51";
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./manifest.json?v=51",
+  "./icon-192.png?v=51",
+  "./icon-512.png?v=51"
 ];
 
 self.addEventListener("install", function (event) {
@@ -22,9 +22,10 @@ self.addEventListener("activate", function (event) {
       return Promise.all(
         keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
       );
+    }).then(function () {
+      return self.clients.claim();
     })
   );
-  self.clients.claim();
 });
 
 self.addEventListener("message", function (event) {
@@ -35,10 +36,12 @@ self.addEventListener("message", function (event) {
 
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-store" })
       .then(function (response) {
-        if (response && response.status === 200 && response.type === "basic") {
+        if (response && response.status === 200) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
             cache.put(event.request, copy);
