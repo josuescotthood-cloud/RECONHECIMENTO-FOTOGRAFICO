@@ -1,11 +1,10 @@
-const CACHE_NAME = "rec-foto-pwa-v13";
+const CACHE_NAME = "escriba-pwa-v36";
 const ASSETS = [
   "./",
   "./index.html",
-  "./reconhecimento_fotografico_v13.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./manifest.json?v=36",
+  "./icon-192.png?v=36",
+  "./icon-512.png?v=36"
 ];
 
 self.addEventListener("install", function (event) {
@@ -21,25 +20,19 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(
-        keys
-          .filter(function (k) { return k !== CACHE_NAME && k.indexOf("rec-foto-") === 0; })
-          .map(function (k) { return caches.delete(k); })
+        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
       );
-    }).then(function () {
-      return self.clients.claim();
     })
   );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
-  const reqUrl = new URL(event.request.url);
-  if (reqUrl.origin !== self.location.origin) return;
-
   event.respondWith(
     fetch(event.request, { cache: "no-store" })
       .then(function (response) {
-        if (response && response.status === 200) {
+        if (response && response.status === 200 && response.type === "basic") {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
             cache.put(event.request, copy);
@@ -48,9 +41,7 @@ self.addEventListener("fetch", function (event) {
         return response;
       })
       .catch(function () {
-        return caches.match(event.request).then(function (cached) {
-          return cached || caches.match("./index.html");
-        });
+        return caches.match(event.request);
       })
   );
 });
