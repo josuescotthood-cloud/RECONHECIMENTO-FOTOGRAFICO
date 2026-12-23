@@ -48,7 +48,7 @@
       background-color: var(--cor-fundo);
       color: var(--cor-texto);
       line-height: 1.5;
-      padding-top: calc(var(--altura-header) + 16px);
+      padding-top: 0;
       padding-bottom: 32px;
       min-height: 100vh;
       display: flex;
@@ -57,10 +57,9 @@
 
     /* Cabeçalho Fixo Universal - Fundo Preto e Borda Dourada */
     .aop-header {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
+      width: 100%;
       min-height: var(--altura-header);
       background-color: #000000;
       color: #ffffff;
@@ -255,7 +254,7 @@
     .aop-container {
       max-width: 1080px;
       width: 100%;
-      margin: 0 auto;
+      margin: 16px auto 0 auto;
       padding: 0 16px;
       flex: 1;
       min-width: 0;
@@ -731,8 +730,7 @@
     .slot-preview img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: center center;
+      object-fit: cover;
       display: block;
     }
 
@@ -992,8 +990,8 @@
     .anexo-a4-frame img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: center center;
+      object-fit: cover;
+      object-position: center 20%;
       display: block;
       transition: transform 0.15s ease;
     }
@@ -1303,8 +1301,7 @@
       flex-shrink: 0;
     }
 
-    /* Modo Vítima: mantém fotos candidatas/selecionadas visíveis e oculta nomes, percentuais, fontes e a Foto Comparada */
-    body.modo-vitima-ativo #facialAlvoContainer,
+    /* Modo Vítima: mantém TODAS as fotos visíveis e oculta apenas nomes, percentuais e fontes */
     body.modo-vitima-ativo .facial-badge-pct,
     body.modo-vitima-ativo .facial-nome-texto,
     body.modo-vitima-ativo .facial-alvo-nome,
@@ -1492,14 +1489,6 @@
       <input type="file" id="inputLogoCustom" accept="image/*" style="display:none;">
       <input type="file" id="inputLogoPrintCustom" accept="image/*" style="display:none;">
       <input type="file" id="inputBandeiraCustom" accept="image/*" style="display:none;">
-      <button type="button" id="btnEscolherLogo" class="btn btn-sm" style="background: rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:20px;" title="Logo exibida no cabeçalho do aplicativo na tela">Escolher Logo App</button>
-      <button type="button" id="btnRemoverLogo" class="btn btn-danger btn-sm hidden" style="border-radius:20px;">Remover Logo App</button>
-      <button type="button" id="btnEscolherLogoPrint" class="btn btn-sm" style="background: rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:20px;" title="Logo oficial centralizada exibida na impressão e no PDF">Escolher Logo PDF</button>
-      <button type="button" id="btnRemoverLogoPrint" class="btn btn-danger btn-sm hidden" style="border-radius:20px;">Remover Logo PDF</button>
-      <button type="button" id="btnEscolherBandeira" class="btn btn-sm" style="background: rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:20px;">Escolher Bandeira RS</button>
-      <button type="button" id="btnRemoverBandeira" class="btn btn-danger btn-sm hidden" style="border-radius:20px;">Remover Bandeira</button>
-      <button type="button" id="btnBaixarHtmlComLogo" class="btn btn-sm hidden" style="background:#15803d; color:#fff; border:1px solid #86efac; border-radius:20px;">Baixar HTML c/ Logo</button>
-      <button type="button" id="btnBaixarIconesPwa" class="btn btn-sm" style="background:#1d4ed8; color:#fff; border:1px solid #93c5fd; border-radius:20px;" title="Baixar icon-192.png e icon-512.png prontos para publicar o PWA">📲 Ícones PWA</button>
       <button type="button" id="btnForcarAtualizacaoSistema" class="btn btn-sm" style="background:#b45309; color:#fff; border:1px solid #fde68a; border-radius:20px;" title="Limpa o cache antigo e força a atualização imediata para a versão mais recente, sem apagar os cadastros salvos">🔄 Atualizar Sistema</button>
       <button type="button" id="btnModoNoturno" class="btn btn-sm" style="background: rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:20px;">🌙 Modo Noturno</button>
       <button type="button" id="btnSalvarHeader" class="btn btn-sm" style="background:#c59b27; color:#000; border-radius:20px;">💾 Salvar Auto</button>
@@ -2025,7 +2014,7 @@
             <h3 style="margin:0;font-size:0.98rem;">🔎 Busca por Semelhança Facial (Python Local) &amp; Privacidade p/ Vítima</h3>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
               <span id="statusMonitorPasta" class="hidden" style="font-size:0.75rem;font-weight:700;color:#15803d;">🟢 Monitorando pasta automaticamente</span>
-              <button type="button" id="btnToggleModoVitima" class="btn btn-warning btn-sm" title="Oculta nomes, percentuais (%) e a foto comparada para não induzir a vítima (mantendo as fotos dos quadros visíveis)">🔒 Ocultar Nomes, % e Foto Comparada (Modo Vítima)</button>
+              <button type="button" id="btnToggleModoVitima" class="btn btn-warning btn-sm" title="Oculta ou exibe apenas percentuais (%) e nomes na tela ao mostrar os quadros para a vítima (mantendo as fotos visíveis)">🔒 Ocultar % e Nomes (Modo Vítima)</button>
             </div>
           </div>
           <p style="font-size:0.8rem;color:var(--cor-texto-suave);margin-bottom:8px;">
@@ -3621,8 +3610,7 @@
             const im = document.createElement("img");
             im.src = slot.dataUrl;
             im.alt = "Fotografia Nº " + slot.num;
-            im.style.objectPosition = "center center";
-            im.style.transformOrigin = "center " + (slot.posY || "20%");
+            im.style.objectPosition = "center " + (slot.posY || "20%");
             im.style.transform = "scale(" + ((Number(slot.zoom) || 100) / 100) + ")";
             prev.appendChild(im);
           } else {
@@ -3659,10 +3647,7 @@
             selPos.addEventListener("change", function () {
               slot.posY = selPos.value;
               const imgPrev = prev.querySelector("img");
-              if (imgPrev) {
-                imgPrev.style.objectPosition = "center center";
-                imgPrev.style.transformOrigin = "center " + slot.posY;
-              }
+              if (imgPrev) imgPrev.style.objectPosition = "center " + slot.posY;
               salvarRascunho();
             });
             adj.appendChild(lblZ);
@@ -3877,7 +3862,7 @@
         let htmlAnexoFotos = "";
         state.slots.forEach(function (s, idx) {
           const extraClass = idx === 4 ? " slot-5-center" : "";
-          const stZoom = "transform:scale(" + ((Number(s.zoom) || 100) / 100) + ");transform-origin:center " + escHtml(s.posY || "20%") + ";object-position:center center;";
+          const stZoom = "transform:scale(" + ((Number(s.zoom) || 100) / 100) + ");object-position:center " + escHtml(s.posY || "20%") + ";";
           const innerImg = s.dataUrl
             ? '<img src="' + s.dataUrl + '" alt="Fotografia Nº ' + s.num + '" style="' + stZoom + '">'
             : '<span style="color:#64748b;font-size:10pt;">(Sem fotografia)</span>';
@@ -5341,8 +5326,8 @@
         const btn = byId("btnToggleModoVitima");
         if (btn) {
           btn.textContent = modoVitimaAtivo
-            ? "🔓 Mostrar Dados e Foto Comparada (Uso Interno)"
-            : "🔒 Ocultar Nomes, % e Foto Comparada (Modo Vítima)";
+            ? "🔓 Mostrar % e Nomes (Uso Interno)"
+            : "🔒 Ocultar % e Nomes (Modo Vítima)";
           btn.className = modoVitimaAtivo ? "btn btn-danger btn-sm" : "btn btn-warning btn-sm";
         }
       }

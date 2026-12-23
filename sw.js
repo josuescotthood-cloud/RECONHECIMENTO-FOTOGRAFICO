@@ -1,10 +1,10 @@
-const CACHE_NAME = "escriba-pwa-v41";
+const CACHE_NAME = "escriba-pwa-v42";
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=41",
-  "./icon-192.png?v=41",
-  "./icon-512.png?v=41"
+  "./manifest.json?v=42",
+  "./icon-192.png?v=42",
+  "./icon-512.png?v=42"
 ];
 
 self.addEventListener("install", function (event) {
