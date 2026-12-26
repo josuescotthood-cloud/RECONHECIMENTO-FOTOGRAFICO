@@ -1,17 +1,24 @@
-const CACHE_NAME = "escriba-pwa-v57";
+const CACHE_NAME = "rec-foto-pwa-v60";
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=57",
-  "./icon-192.png?v=57",
-  "./icon-512.png?v=57"
+  "./manifest.json?v=60",
+  "./icon-192.png?v=60",
+  "./icon-512.png?v=60",
+  "./logo-app.png",
+  "./logo-pdf.png",
+  "./bandeira-rs.png"
 ];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(ASSETS);
-    }).catch(function () {})
+      return Promise.all(
+        ASSETS.map(function (u) {
+          return cache.add(u).catch(function () {});
+        })
+      );
+    })
   );
   self.skipWaiting();
 });
@@ -25,12 +32,6 @@ self.addEventListener("activate", function (event) {
     })
   );
   self.clients.claim();
-});
-
-self.addEventListener("message", function (event) {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
 });
 
 self.addEventListener("fetch", function (event) {
