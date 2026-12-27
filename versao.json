@@ -1,5 +1,5 @@
 {
-  "versao": "1.0.3",
+  "versao": "1.0.4",
   "html": "index.html",
   "arquivos": [
     "index.html",
@@ -9,5 +9,5 @@
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Correcao do botao Fixar no HUB e listener em tempo real de policiais do HUB."
+  "notas": "Padronizacao visual: brasao oficial da PCRS aplicado automaticamente na impressao."
 }
