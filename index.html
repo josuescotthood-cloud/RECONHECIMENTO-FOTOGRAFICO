@@ -5950,6 +5950,36 @@ Ana Pereira; Comissário(a) de Polícia"></textarea>
         });
       }
 
+      window.addEventListener("escriba-hub-policiais-rec", function (ev) {
+        const lista = (ev && ev.detail) || [];
+        if (!Array.isArray(lista) || !lista.length) return;
+        let mudouDel = false;
+        let mudouPol = false;
+        lista.forEach(function (pol) {
+          if (!pol || !pol.nome) return;
+          const nome = String(pol.nome).trim();
+          const cargo = padronizarCargoImportado(pol.det1 || pol.cargo || "");
+          if (/delegad/i.test(cargo)) {
+            if (!delegadosSalvos.some(function (x) { return x.nome.toLowerCase() === nome.toLowerCase(); })) {
+              delegadosSalvos.push({ nome: nome, cargo: cargo });
+              mudouDel = true;
+            }
+          } else {
+            if (!policiaisSalvos.some(function (x) { return x.nome.toLowerCase() === nome.toLowerCase(); })) {
+              policiaisSalvos.push({ nome: nome, cargo: cargo });
+              mudouPol = true;
+            }
+          }
+        });
+        if (mudouDel) localStorage.setItem(STORAGE_DELEGADOS_KEY, JSON.stringify(delegadosSalvos));
+        if (mudouPol) localStorage.setItem(STORAGE_POLICIAIS_KEY, JSON.stringify(policiaisSalvos));
+        if (mudouDel || mudouPol) {
+          renderizarListaDelegados();
+          renderizarListaPoliciais();
+          sincronizarAtoComEtapa1();
+        }
+      });
+
       window.__REC_INIT__ = function () {
         carregarIndiceBanco();
         carregarAutosSalvos();
@@ -6236,6 +6266,54 @@ Ana Pereira; Comissário(a) de Polícia"></textarea>
       if (j && j.ok) alert("Unidade fixada no ESCRIBA HUB (:" + ph + ") para todos os aplicativos!");
       else alert("Não foi possível fixar no HUB.");
     } catch (e) { alert("ESCRIBA HUB offline ou porta não localizada."); }
+  };
+
+  window.fixarPerfilNoHubRec = async function () {
+    var host = window.location.hostname || "127.0.0.1";
+    var hubPort = null;
+    try { hubPort = Number(localStorage.getItem("escriba_hub_port") || 0) || null; } catch (e) {}
+    if (!hubPort) {
+      var ach = await testarPortaHubRec(host, 8080);
+      if (ach) hubPort = ach.ph;
+    }
+    if (!hubPort) {
+      for (var p = 8080; p <= 8095; p++) {
+        var r = await testarPortaHubRec(host, p);
+        if (r) { hubPort = r.ph; break; }
+      }
+    }
+    if (!hubPort) {
+      alert("ESCRIBA HUB não localizado na rede local (portas 8080–8095).");
+      return;
+    }
+    var regiao = (document.getElementById("regiaoPolicial") && document.getElementById("regiaoPolicial").value || "").trim();
+    var delegacia = (document.getElementById("delegaciaDepartamento") && document.getElementById("delegaciaDepartamento").value || "").trim();
+    var cidade = (document.getElementById("cidadeAuto") && document.getElementById("cidadeAuto").value || "").trim();
+    var policiais = [];
+    try {
+      var dArr = JSON.parse(localStorage.getItem("rec_foto_delegados_v1") || "[]");
+      var pArr = JSON.parse(localStorage.getItem("rec_foto_policiais_v1") || "[]");
+      [].concat(Array.isArray(dArr) ? dArr : [], Array.isArray(pArr) ? pArr : []).forEach(function (it) {
+        if (it && it.nome) policiais.push({ nome: it.nome, det1: it.cargo || "Policial Civil", det2: "", det3: delegacia });
+      });
+    } catch (e) {}
+    try {
+      var res = await fetch("http://" + host + ":" + hubPort + "/api/hub/perfil", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ unidade: { regiao: regiao, delegacia: delegacia, cidade: cidade }, policiais: policiais })
+      });
+      var j = await res.json();
+      if (res.ok && j && j.ok) {
+        try { localStorage.setItem("escriba_hub_port", String(hubPort)); } catch (e) {}
+        atualizarPillHubRec(true, hubPort);
+        alert("Delegacia e lista de policiais fixadas no ESCRIBA HUB (:" + hubPort + ")!");
+      } else {
+        alert("Falha ao fixar dados no HUB.");
+      }
+    } catch (e) {
+      alert("Erro ao conectar ao HUB: " + e.message);
+    }
   };
 
   window.addEventListener("DOMContentLoaded", function () {
