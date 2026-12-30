@@ -1,5 +1,5 @@
 {
-  "versao": "1.0.4",
+  "versao": "1.0.5",
   "html": "index.html",
   "arquivos": [
     "index.html",
@@ -7,7 +7,10 @@
     "sw.js",
     "versao.json",
     "icon-192.png",
-    "icon-512.png"
+    "icon-512.png",
+    "comparador_facial_delegacia.py",
+    "1_instalar_comparador_facial.bat",
+    "requirements.txt"
   ],
-  "notas": "Padronizacao visual: brasao oficial da PCRS aplicado automaticamente na impressao."
+  "notas": "Comparador Facial v1.0.5 com biometria neural YuNet + SFace (128D), calibração de confiança (limiar 65%), memorização da última pasta escolhida, abertura direta na Etapa 3 do Reconhecimento Fotográfico e .bat corrigido (CRLF)."
 }

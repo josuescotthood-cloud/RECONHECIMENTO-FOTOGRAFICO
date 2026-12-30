@@ -5745,9 +5745,12 @@ Ana Pereira; Comissário(a) de Polícia"></textarea>
               }
               const info = document.createElement("div");
               info.style.marginTop = "4px";
+              const seloSuspeito = (idx === 0 && (rk.correspondencia_exata || Number(rk.percentual || 0) >= 65))
+                ? '<div style="margin-top:3px;font-size:0.7rem;font-weight:800;color:#15803d;background:#dcfce7;border:1px solid #86efac;border-radius:4px;padding:1px 5px;display:inline-block;">🎯 SUSPEITO IDENTIFICADO</div>'
+                : "";
               info.innerHTML =
                 '<div class="facial-nome-texto"><strong>#' + (idx + 1) + " " + escHtml((bf && bf.nomeLogico) || rk.fileName) + "</strong></div>" +
-                '<span class="facial-badge-pct">' + Number(rk.percentual || 0).toFixed(1) + "%</span>";
+                '<span class="facial-badge-pct">' + Number(rk.percentual || 0).toFixed(1) + "%</span>" + seloSuspeito;
               card.appendChild(info);
 
               const btnPrinc = document.createElement("button");
@@ -5994,7 +5997,8 @@ Ana Pereira; Comissário(a) de Polícia"></textarea>
         verificarBotaoReconectarPasta();
         sincronizarYNToggles();
         atualizarIndicadorNumeroReconhecimento();
-        mudarAba(state.etapaAtual || 1);
+        const etapaQs = Number(new URLSearchParams(window.location.search || "").get("etapa") || 0);
+        mudarAba((etapaQs >= 1 && etapaQs <= 4) ? etapaQs : (state.etapaAtual || 1));
       };
     })();
   </script>
